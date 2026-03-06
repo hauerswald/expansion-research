@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcuityAI: Scout — Women's Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px; color: #1a1a2e; background: #f5f6f8;
+  height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+
+/* ── Top Header ───────────────────────────── */
+.top-header {
+  background: #fff; border-bottom: 1px solid #e2e5ea;
+  padding: 0 20px; height: 52px;
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; z-index: 50;
+}
+.top-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border: 1px solid #e2e5ea; border-radius: 6px;
+  background: #fff; cursor: pointer; color: #555; transition: all 0.12s ease;
+}
+.back-btn:hover { background: #f5f6f8; border-color: #d1d5db; }
+.project-title { font-size: 18px; font-weight: 700; }
+.edit-icon { color: #999; cursor: pointer; transition: color 0.12s ease; }
+.edit-icon:hover { color: #555; }
+.top-right { display: flex; align-items: center; gap: 8px; }
+.status-label { font-size: 12px; color: #888; }
+.status-select {
+  font-family: inherit; font-size: 13px; padding: 5px 28px 5px 10px;
+  border: 1px solid #d1d5db; border-radius: 6px; background: #fff;
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+
+/* ── Global Filter Bar ────────────────────── */
+.global-filter-bar {
+  background: #fff; border-bottom: 1px solid #e2e5ea;
+  padding: 0 20px; height: 40px;
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.gf-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.04em; }
+.gf-select {
+  font-family: inherit; font-size: 12px; padding: 4px 24px 4px 9px;
+  border: 1px solid #d1d5db; border-radius: 5px; background: #fff;
+  color: #1a1a2e; appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 7px center;
+}
+.gf-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; background: #e6f5ec; color: #2d7a54;
+  border-radius: 4px; font-size: 11px; font-weight: 500;
+}
+.gf-chip button {
+  border: none; background: none; color: #2d7a54; cursor: pointer;
+  font-size: 14px; line-height: 1; padding: 0; margin-left: 2px; opacity: 0.6;
+}
+.gf-chip button:hover { opacity: 1; }
+
+/* ── Three-column Layout ──────────────────── */
+.main-layout { display: flex; flex: 1; overflow: hidden; }
+
+/* ── Left Sidebar ─────────────────────────── */
+.left-sidebar {
+  width: 210px; background: #fff; border-right: 1px solid #e2e5ea;
+  padding: 14px 0; overflow-y: auto; flex-shrink: 0;
+  display: flex; flex-direction: column;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 16px 8px 14px; font-size: 13px; color: #555;
+  cursor: pointer; border-left: 3px solid transparent; transition: all 0.12s ease; text-decoration: none;
+}
+.sidebar-item:hover { background: #f8f9fb; color: #1a1a2e; }
+.sidebar-item.active { border-left-color: #3b82f6; color: #3b82f6; background: #eff6ff; font-weight: 500; }
+.sidebar-item .item-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.6; }
+.sidebar-item.active .item-icon { opacity: 1; }
+.sidebar-divider { height: 1px; background: #e2e5ea; margin: 8px 16px; }
+
+/* Progress indicator */
+.sidebar-progress {
+  margin-top: auto; padding: 14px 16px; border-top: 1px solid #e2e5ea;
+}
+.sp-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+.sp-bar-track { height: 4px; background: #e2e5ea; border-radius: 2px; overflow: hidden; margin-bottom: 6px; }
+.sp-bar-fill { height: 100%; background: #2a7d6e; border-radius: 2px; transition: width 0.3s ease; }
+.sp-text { font-size: 11px; color: #888; }
+.sp-items { margin-top: 8px; }
+.sp-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #777; padding: 2px 0; }
+.sp-check { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid #d1d5db; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sp-check.done { background: #2a7d6e; border-color: #2a7d6e; color: #fff; }
+
+/* ── Center Content ───────────────────────── */
+.center-content { flex: 1; overflow-y: auto; padding: 24px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── Research Focus Accordion ─────────────── */
+.research-focus {
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 8px; margin-bottom: 16px;
+}
+.rf-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; cursor: pointer; user-select: none;
+}
+.rf-header span { font-size: 13px; font-weight: 600; }
+.rf-chevron { transition: transform 0.2s ease; color: #888; }
+.rf-chevron.collapsed { transform: rotate(-90deg); }
+.rf-body { padding: 0 16px 14px; display: none; }
+.rf-body.visible { display: block; }
+.rf-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin-bottom: 12px; }
+.rf-field-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px; }
+.rf-field-value { font-size: 13px; color: #1a1a2e; line-height: 1.4; }
+.rf-objectives { font-size: 13px; color: #555; line-height: 1.6; margin-top: 4px; }
+.rf-edit-link { font-size: 12px; color: #2a7d6e; cursor: pointer; margin-top: 8px; display: inline-block; }
+.rf-edit-link:hover { text-decoration: underline; }
+
+/* ── Info Banner ──────────────────────────── */
+.info-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-radius: 8px;
+  background: #eff6ff; border: 1px solid #bfdbfe;
+  margin-bottom: 16px; font-size: 13px; color: #1e40af;
+}
+.regen-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 14px; border: 1px solid #93c5fd; border-radius: 6px;
+  background: #fff; font-size: 12px; font-weight: 500; color: #2563eb;
+  cursor: pointer; transition: all 0.12s ease; white-space: nowrap;
+}
+.regen-btn:hover { background: #eff6ff; }
+
+/* ── Content Cards & Charts ───────────────── */
+.content-card {
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 8px;
+  padding: 20px; margin-bottom: 16px; position: relative;
+}
+.content-card-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+}
+.content-card-title { font-size: 14px; font-weight: 600; }
+.chart-actions { display: flex; gap: 4px; }
+.chart-action-btn {
+  width: 30px; height: 30px; border: 1px solid #e2e5ea; border-radius: 6px;
+  background: #fff; color: #888; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all 0.12s ease;
+}
+.chart-action-btn:hover { border-color: #2a7d6e; color: #2a7d6e; }
+
+.chart-placeholder {
+  height: 240px; background: #f8f9fb; border: 1px dashed #d1d5db; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #999; font-size: 13px; position: relative; overflow: hidden;
+}
+
+/* Bar chart */
+.bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 200px; padding: 0 20px; }
+.bar-group { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+.bar { border-radius: 4px 4px 0 0; width: 100%; min-width: 20px; transition: opacity 0.12s ease; }
+.bar:hover { opacity: 0.8; }
+.bar-label { font-size: 10px; color: #888; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80px; }
+.bar-value { font-size: 10px; font-weight: 600; color: #555; }
+
+.chart-legend { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #666; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* Data table */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  text-align: left; font-size: 11px; font-weight: 600; color: #888;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 8px 10px; border-bottom: 2px solid #e2e5ea; white-space: nowrap;
+}
+.data-table td { padding: 9px 10px; border-bottom: 1px solid #f0f1f3; vertical-align: top; }
+.data-table tr:hover { background: #f8f9fb; }
+.data-table .link { color: #2a7d6e; text-decoration: none; }
+.data-table .link:hover { text-decoration: underline; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .tag { font-size: 11px; background: #f0f1f3; color: #777; padding: 2px 7px; border-radius: 4px; display: inline-block; }
+.data-table .positive { color: #16a34a; }
+.data-table .negative { color: #dc2626; }
+
+/* Sub-tabs */
+.sub-tabs { display: flex; gap: 0; border-bottom: 2px solid #e2e5ea; margin-bottom: 16px; }
+.sub-tab {
+  padding: 8px 16px; font-size: 13px; color: #888; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+  transition: all 0.12s ease; font-weight: 500;
+}
+.sub-tab:hover { color: #555; }
+.sub-tab.active { color: #2a7d6e; border-bottom-color: #2a7d6e; }
+.sub-panel { display: none; }
+.sub-panel.active { display: block; }
+
+/* Summary cards */
+.summary-cards { display: flex; gap: 12px; margin-bottom: 16px; }
+.summary-card { flex: 1; padding: 14px 16px; border: 1px solid #e2e5ea; border-radius: 8px; background: #fff; }
+.summary-card .sc-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+.summary-card .sc-value { font-size: 18px; font-weight: 700; }
+.summary-card .sc-detail { font-size: 12px; color: #777; margin-top: 2px; }
+.summary-card .sc-trend { font-size: 12px; font-weight: 600; margin-top: 2px; }
+.sc-trend.up { color: #16a34a; }
+.sc-trend.down { color: #dc2626; }
+
+/* Toggle */
+.toggle-group { display: inline-flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }
+.toggle-opt {
+  padding: 5px 14px; font-size: 12px; cursor: pointer; background: #fff;
+  color: #555; transition: all 0.12s ease; border: none; font-family: inherit;
+}
+.toggle-opt.active { background: #2a7d6e; color: #fff; }
+
+/* Prose */
+.prose { font-size: 13px; line-height: 1.7; color: #444; }
+.prose h3 { font-size: 15px; font-weight: 600; color: #1a1a2e; margin: 20px 0 8px; }
+.prose h3:first-child { margin-top: 0; }
+.prose h4 { font-size: 13px; font-weight: 600; color: #1a1a2e; margin: 16px 0 6px; }
+.prose p { margin-bottom: 10px; }
+.prose ul { margin: 8px 0 12px 20px; }
+.prose li { margin-bottom: 4px; }
+
+.section-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+
+/* ── Dashboard-specific ───────────────────── */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.highlight-list { list-style: none; padding: 0; }
+.highlight-list li {
+  padding: 8px 0; border-bottom: 1px solid #f0f1f3;
+  font-size: 13px; color: #444; display: flex; align-items: flex-start; gap: 8px;
+}
+.highlight-list li:last-child { border-bottom: none; }
+.highlight-bullet { width: 6px; height: 6px; border-radius: 50%; background: #2a7d6e; margin-top: 6px; flex-shrink: 0; }
+.jump-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.jump-card {
+  padding: 14px; border: 1px solid #e2e5ea; border-radius: 8px; background: #fff;
+  cursor: pointer; transition: all 0.12s ease; text-align: center;
+}
+.jump-card:hover { border-color: #2a7d6e; background: #f8faf9; transform: translateY(-1px); }
+.jump-card .jc-icon { font-size: 20px; margin-bottom: 6px; }
+.jump-card .jc-title { font-size: 13px; font-weight: 600; color: #1a1a2e; }
+.jump-card .jc-desc { font-size: 11px; color: #888; margin-top: 3px; line-height: 1.4; }
+
+/* ── Pathway-specific ─────────────────────── */
+.add-node-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border: 1px dashed #d1d5db; border-radius: 6px;
+  background: #fff; font-size: 13px; color: #555; cursor: pointer; transition: all 0.12s ease; margin-bottom: 20px;
+}
+.add-node-btn:hover { border-color: #2a7d6e; color: #2a7d6e; }
+.pathway-canvas { width: 900px; margin: 0 auto; position: relative; min-height: 680px; }
+.pathway-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.pathway-svg path { fill: none; stroke: #c8cdd3; stroke-width: 1.5; }
+.pathway-tier { display: flex; justify-content: center; gap: 12px; margin-bottom: 8px; position: relative; z-index: 2; }
+.pathway-tier-label {
+  text-align: center; font-size: 10px; color: #999; text-transform: uppercase;
+  letter-spacing: 0.05em; margin-bottom: 4px; position: relative; z-index: 2;
+}
+.pathway-node {
+  padding: 10px 16px; border-radius: 8px; font-size: 12px; font-weight: 500;
+  text-align: center; cursor: pointer; transition: all 0.15s ease;
+  position: relative; min-width: 100px; z-index: 2;
+}
+.pathway-node:hover { transform: translateY(-1px); box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+.pathway-node.clicked { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.pathway-node .node-badge { display: block; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; opacity: 0.7; }
+.pathway-node .node-label { display: block; font-size: 12px; font-weight: 600; line-height: 1.3; }
+.pathway-node .node-codes { display: block; font-size: 10px; margin-top: 3px; opacity: 0.6; }
+.pathway-node .node-linked { display: none; font-size: 9px; margin-top: 4px; color: #3b82f6; opacity: 0.8; }
+.pathway-node.clicked .node-linked { display: block; }
+.node-diag { background: #e6f5ec; border: 1.5px solid #a3d4b6; color: #2d7a54; }
+.node-proc { background: #fef0e5; border: 1.5px solid #e8c4a0; color: #c06a2b; }
+.node-treat { background: #eef7f4; border: 1.5px solid #b3d9c8; color: #2d7a54; }
+.conn-label { text-align: center; font-size: 10px; color: #aaa; font-style: italic; margin: 2px 0 6px; position: relative; z-index: 2; }
+
+.zoom-controls {
+  position: fixed; bottom: 24px; left: 234px;
+  display: none; flex-direction: column; gap: 2px; z-index: 40;
+}
+.zoom-btn {
+  width: 32px; height: 32px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #fff; color: #555; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: all 0.12s ease;
+}
+.zoom-btn:hover { background: #f5f6f8; border-color: #bbb; }
+
+/* ── Search input ─────────────────────────── */
+.search-input-wrap {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 12px;
+  background: #fff; margin-bottom: 16px; transition: border-color 0.12s ease;
+}
+.search-input-wrap:focus-within { border-color: #2a7d6e; }
+.search-input-wrap input { border: none; outline: none; flex: 1; font-size: 13px; font-family: inherit; }
+.search-input-wrap input::placeholder { color: #999; }
+
+/* Config row */
+.config-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.config-label { font-size: 12px; color: #555; font-weight: 500; }
+.config-input {
+  width: 70px; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 6px;
+  font-size: 13px; font-family: inherit; text-align: center;
+}
+
+/* Source code link */
+.source-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; color: #2a7d6e; cursor: pointer; margin-bottom: 12px;
+}
+.source-link:hover { text-decoration: underline; }
+
+/* ── Right Panel ──────────────────────────── */
+.right-panel {
+  width: 340px; background: #fff; border-left: 1px solid #e2e5ea;
+  display: flex; flex-direction: column; flex-shrink: 0;
+}
+.rp-header {
+  padding: 14px 18px; border-bottom: 1px solid #e2e5ea;
+  display: flex; align-items: center; gap: 8px;
+}
+.rp-header svg { color: #2a7d6e; }
+.rp-header span { font-size: 14px; font-weight: 700; }
+.rp-body { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; }
+
+/* ── Chat Messages ────────────────────────── */
+.chat-welcome { margin-bottom: 14px; }
+.chat-welcome-title { font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 4px; }
+.chat-welcome-sub { font-size: 12px; color: #888; }
+
+.rp-context-label { font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.topic-card {
+  padding: 10px 12px; border: 1px solid #e2e5ea; border-radius: 8px;
+  margin-bottom: 6px; cursor: pointer; transition: all 0.12s ease;
+}
+.topic-card:hover { border-color: #2a7d6e; background: #f8faf9; }
+.topic-title { font-size: 13px; font-weight: 600; color: #1a1a2e; }
+.topic-desc { font-size: 11px; color: #777; margin-top: 2px; line-height: 1.4; }
+
+.chat-messages { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.chat-msg { max-width: 92%; animation: chatFadeIn 0.25s ease; }
+@keyframes chatFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.chat-msg-user {
+  align-self: flex-end;
+  background: #2a7d6e; color: #fff; border-radius: 14px 14px 4px 14px;
+  padding: 9px 14px; font-size: 13px; line-height: 1.4;
+}
+.chat-msg-assistant {
+  align-self: flex-start;
+  background: #f5f6f8; color: #1a1a2e; border-radius: 14px 14px 14px 4px;
+  padding: 10px 14px; font-size: 13px; line-height: 1.5;
+}
+
+/* Steps inside assistant message */
+.chat-steps { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; }
+.chat-step { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #555; }
+.chat-step-icon { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chat-step.done .chat-step-icon { color: #2a7d6e; }
+.chat-step.active .chat-step-icon { color: #3b82f6; }
+.chat-step.pending { opacity: 0.4; }
+
+/* Spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { width: 14px; height: 14px; border: 2px solid #d1d5db; border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.7s linear infinite; }
+
+/* Typing dots */
+.typing-dots { display: flex; gap: 4px; padding: 4px 0; }
+.typing-dots span {
+  width: 6px; height: 6px; background: #aaa; border-radius: 50%;
+  animation: dotBounce 1.2s infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce { 0%,80%,100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+/* Clarifying question in chat */
+.chat-clarify { align-self: flex-start; max-width: 95%; animation: chatFadeIn 0.25s ease; }
+.clarify-card {
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 12px;
+  padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.clarify-question { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
+.clarify-options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.clarify-option {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px;
+  border: 1px solid #e2e5ea; border-radius: 8px; cursor: pointer;
+  transition: all 0.12s ease; font-size: 12px; color: #444; line-height: 1.4;
+}
+.clarify-option:hover { border-color: #2a7d6e; background: #f8faf9; }
+.clarify-option.selected { border-color: #2a7d6e; background: #e6f5ec; }
+.clarify-radio {
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid #d1d5db;
+  flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s ease;
+}
+.clarify-option.selected .clarify-radio { border-color: #2a7d6e; }
+.clarify-option.selected .clarify-radio::after {
+  content: ''; width: 8px; height: 8px; background: #2a7d6e; border-radius: 50%;
+}
+.clarify-freeform {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid #e2e5ea; border-radius: 8px; cursor: pointer; font-size: 12px;
+}
+.clarify-freeform input {
+  border: none; outline: none; flex: 1; font-size: 12px; font-family: inherit;
+  background: transparent; color: #444;
+}
+.clarify-freeform input::placeholder { color: #bbb; }
+.clarify-submit {
+  padding: 6px 16px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #fff; font-size: 12px; font-family: inherit; color: #888;
+  cursor: not-allowed; transition: all 0.12s ease;
+}
+.clarify-submit.enabled {
+  background: #2a7d6e; color: #fff; border-color: #2a7d6e; cursor: pointer;
+}
+.clarify-submit.enabled:hover { background: #236b5f; }
+
+/* Confirmation message */
+.chat-confirm {
+  align-self: flex-start; animation: chatFadeIn 0.25s ease;
+}
+.confirm-card {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px; background: #e6f5ec; border: 1px solid #a3d4b6;
+  border-radius: 10px; font-size: 12px; color: #2d7a54; font-weight: 500;
+}
+.confirm-card .scroll-link {
+  color: #2a7d6e; text-decoration: underline; cursor: pointer; font-weight: 600;
+}
+.confirm-card .scroll-link:hover { color: #1a5c4e; }
+
+/* New topic suggestions after a response */
+.chat-followup-topics { animation: chatFadeIn 0.3s ease; margin-top: 4px; }
+.chat-followup-label { font-size: 10px; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+
+/* ── Artifact fade-in animation on center canvas ── */
+@keyframes artifactSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.artifact-new {
+  animation: artifactSlideIn 0.5s ease;
+}
+.artifact-highlight {
+  box-shadow: 0 0 0 3px #2a7d6e, 0 0 16px rgba(42,125,110,0.15);
+  transition: box-shadow 2s ease;
+}
+.artifact-highlight-fading {
+  box-shadow: 0 0 0 0px rgba(42,125,110,0), 0 0 0px rgba(42,125,110,0);
+  transition: box-shadow 3s ease;
+}
+.artifact-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 600; color: #2a7d6e; text-transform: uppercase;
+  letter-spacing: 0.04em; margin-bottom: 10px;
+}
+.artifact-badge svg { width: 12px; height: 12px; }
+
+/* ── Chat input bar ───────────────────────── */
+.rp-chat { padding: 10px 14px; border-top: 1px solid #e2e5ea; }
+.chat-input-wrap {
+  display: flex; align-items: center; border: 1px solid #d1d5db;
+  border-radius: 10px; overflow: hidden; background: #fff; transition: border-color 0.12s ease;
+}
+.chat-input-wrap:focus-within { border-color: #2a7d6e; }
+.chat-input-wrap input { flex: 1; border: none; outline: none; padding: 10px 12px; font-size: 13px; font-family: inherit; }
+.chat-input-wrap input::placeholder { color: #999; }
+.chat-send {
+  width: 34px; height: 34px; border: none; border-radius: 8px;
+  background: #2a7d6e; color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  margin: 2px; transition: background 0.15s ease; flex-shrink: 0;
+}
+.chat-send:hover { background: #236b5f; }
+
+/* ── Selection Floating Toolbar ───────────── */
+.sel-toolbar {
+  position: fixed; z-index: 100;
+  display: flex; align-items: center; gap: 2px;
+  background: #1a1a2e; border-radius: 8px; padding: 4px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  animation: selToolbarIn 0.15s ease;
+  pointer-events: auto;
+}
+@keyframes selToolbarIn { from { opacity: 0; transform: translateY(4px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.sel-toolbar::after {
+  content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid #1a1a2e;
+}
+.sel-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 10px; border: none; border-radius: 5px;
+  background: transparent; color: #ccc; font-size: 11px; font-weight: 500;
+  font-family: inherit; cursor: pointer; white-space: nowrap;
+  transition: all 0.1s ease;
+}
+.sel-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sel-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+.sel-divider { width: 1px; height: 18px; background: rgba(255,255,255,0.15); margin: 0 2px; }
+
+/* Bookmark highlight */
+.bookmarked-text {
+  background: rgba(251,191,36,0.2); border-bottom: 2px solid #f59e0b;
+  padding: 1px 0; border-radius: 2px;
+}
+
+/* ── Card Action Menu ─────────────────────── */
+.card-menu-btn {
+  width: 30px; height: 30px; border: 1px solid #e2e5ea; border-radius: 6px;
+  background: #fff; color: #bbb; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s ease; opacity: 0; font-size: 16px; font-weight: 700;
+  letter-spacing: 1px; line-height: 1; flex-shrink: 0;
+}
+.content-card:hover .card-menu-btn { opacity: 1; }
+.card-menu-btn:hover { background: #f5f6f8; border-color: #2a7d6e; color: #2a7d6e; }
+
+.card-menu {
+  position: absolute; top: 42px; right: 16px; z-index: 60;
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1); min-width: 200px;
+  padding: 4px; animation: cardMenuIn 0.12s ease;
+}
+@keyframes cardMenuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.card-menu-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; font-size: 12px; color: #444; border-radius: 5px;
+  cursor: pointer; transition: all 0.1s ease; border: none; background: none;
+  width: 100%; text-align: left; font-family: inherit;
+}
+.card-menu-item:hover { background: #f5f6f8; color: #1a1a2e; }
+.card-menu-item svg { width: 14px; height: 14px; flex-shrink: 0; color: #888; }
+.card-menu-item:hover svg { color: #555; }
+.card-menu-item.danger:hover { background: #fef2f2; color: #dc2626; }
+.card-menu-item.danger:hover svg { color: #dc2626; }
+.card-menu-divider { height: 1px; background: #f0f1f3; margin: 3px 8px; }
+
+.card-menu-item .cm-badge {
+  margin-left: auto; font-size: 10px; color: #2a7d6e; font-weight: 600;
+  background: #e6f5ec; padding: 1px 6px; border-radius: 3px;
+}
+
+/* Card bookmark flag */
+.card-bookmarked { border-left: 3px solid #f59e0b; }
+.card-bookmark-flag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; color: #f59e0b; font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Card removed animation */
+@keyframes cardRemove { to { opacity: 0; transform: scale(0.96); height: 0; padding: 0; margin: 0; overflow: hidden; } }
+.card-removing { animation: cardRemove 0.35s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- ═══ Top Header Bar ════════════════════════ -->
+<div class="top-header">
+  <div class="top-left">
+    <button class="back-btn" onclick="location.href='index.html'" title="Back">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="8" x2="4" y2="8"/><polyline points="8,4 4,8 8,12"/></svg>
+    </button>
+    <span class="project-title">Women's Health Gynecological Procedures Market Opportunities</span>
+    <span class="edit-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2l2 2-8 8H2v-2l8-8z"/></svg></span>
+  </div>
+  <div class="top-right">
+    <span class="status-label">Status</span>
+    <select class="status-select"><option selected>Draft</option><option>In Review</option><option>Published</option></select>
+  </div>
+</div>
+
+<!-- ═══ Global Persistent Filter Bar ══════════ -->
+<div class="global-filter-bar">
+  <span class="gf-label">Scope:</span>
+  <select class="gf-select"><option>Procedure Groups (7)</option></select>
+  <select class="gf-select"><option>Diagnosis Groups (4)</option></select>
+  <select class="gf-select"><option>Specialty</option></select>
+  <span class="gf-chip">GYN Surgery <button onclick="this.parentElement.remove()">&times;</button></span>
+  <span class="gf-chip">Robotic <button onclick="this.parentElement.remove()">&times;</button></span>
+</div>
+
+<!-- ═══ Main 3-Column Layout ══════════════════ -->
+<div class="main-layout">
+
+  <!-- ── Left Sidebar ─────────────────────── -->
+  <div class="left-sidebar">
+    <a class="sidebar-item active" data-tab="summary" onclick="switchTab(this)">
+      <svg class="item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      Summary
+    </a>
+    <div class="sidebar-divider"></div>
+    <a class="sidebar-item" data-tab="patient-pathway" onclick="switchTab(this)">
+      <svg class="item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="3" r="2"/><circle cx="4" cy="10" r="2"/><circle cx="12" cy="10" r="2"/><line x1="6.5" y1="4.5" x2="4.5" y2="8.5"/><line x1="9.5" y1="4.5" x2="11.5" y2="8.5"/></svg>
+      Patient Pathway
+    </a>
+    <a class="sidebar-item" data-tab="clinical-landscape" onclick="switchTab(this)">
+      <svg class="item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V6l4-3 4 3v6"/><line x1="6" y1="9" x2="6" y2="12"/><circle cx="13" cy="4" r="2"/><line x1="13" y1="6" x2="13" y2="10"/></svg>
+      Clinical Landscape
+    </a>
+    <a class="sidebar-item" data-tab="market-sizing" onclick="switchTab(this)">
+      <svg class="item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="8" width="3" height="6"/><rect x="6.5" y="5" width="3" height="9"/><rect x="11" y="2" width="3" height="12"/></svg>
+      Market Sizing &amp; Economics
+    </a>
+    <a class="sidebar-item" data-tab="competitive" onclick="switchTab(this)">
+      <svg class="item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v6l4 3"/></svg>
+      Competitive Intelligence
+    </a>
+    <a class="sidebar-item" data-tab="gtm" onclick="switchTab(this)">
+      <svg class="item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14l5-5m0 0l2-6 6 2-5 2m-3 2l-2 5"/><circle cx="12" cy="4" r="1.5"/></svg>
+      Go-to-Market
+    </a>
+
+    <!-- Research Completeness -->
+    <div class="sidebar-progress">
+      <div class="sp-label">Research Progress</div>
+      <div class="sp-bar-track"><div class="sp-bar-fill" style="width:50%"></div></div>
+      <div class="sp-text">3 of 6 sections explored</div>
+      <div class="sp-items">
+        <div class="sp-item"><span class="sp-check done"><svg width="10" height="10" fill="none" stroke="#fff" stroke-width="2"><polyline points="2,5 4,7.5 8,3"/></svg></span> Patient Pathway</div>
+        <div class="sp-item"><span class="sp-check done"><svg width="10" height="10" fill="none" stroke="#fff" stroke-width="2"><polyline points="2,5 4,7.5 8,3"/></svg></span> Clinical Landscape</div>
+        <div class="sp-item"><span class="sp-check done"><svg width="10" height="10" fill="none" stroke="#fff" stroke-width="2"><polyline points="2,5 4,7.5 8,3"/></svg></span> Market Sizing</div>
+        <div class="sp-item"><span class="sp-check"></span> Competitive Intelligence</div>
+        <div class="sp-item"><span class="sp-check"></span> Go-to-Market</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Center Content ───────────────────── -->
+  <div class="center-content" id="centerContent">
+
+    <!-- Research Focus (shared) -->
+    <div class="research-focus">
+      <div class="rf-header" onclick="toggleAccordion()">
+        <span>Research Focus</span>
+        <svg class="rf-chevron collapsed" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="4,2 10,7 4,12"/></svg>
+      </div>
+      <div class="rf-body" id="rfBody">
+        <div class="rf-fields">
+          <div><div class="rf-field-label">Therapeutic Area</div><div class="rf-field-value">Women's Health — Gynecology</div></div>
+          <div><div class="rf-field-label">Target Condition</div><div class="rf-field-value">Uterine fibroids, prolapse, endometriosis, gynecological malignancy</div></div>
+          <div><div class="rf-field-label">Device / Procedure Focus</div><div class="rf-field-value">Robotic-assisted gynecological surgery platforms</div></div>
+          <div><div class="rf-field-label">Patient Population</div><div class="rf-field-value">Adult women presenting with gynecological symptoms requiring surgical intervention</div></div>
+        </div>
+        <div class="rf-field-label">Research Objectives</div>
+        <div class="rf-objectives">Evaluate procedure volumes, growth trends, and competitive landscape across key gynecological procedure categories. Identify unmet clinical needs and market expansion opportunities for robotic-assisted surgical platforms.</div>
+        <span class="rf-edit-link">✎ Edit research focus</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- TAB: Summary Dashboard                -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="tab-panel active" id="tab-summary">
+      <div class="summary-cards">
+        <div class="summary-card">
+          <div class="sc-label">Total Addressable Market</div>
+          <div class="sc-value">$4.2B</div>
+          <div class="sc-trend up">↑ 9.3% CAGR (2020–25)</div>
+        </div>
+        <div class="summary-card">
+          <div class="sc-label">Annual Procedure Volume</div>
+          <div class="sc-value">285K</div>
+          <div class="sc-trend up">↑ 8.1% YoY</div>
+        </div>
+        <div class="summary-card">
+          <div class="sc-label">Procedure Groups Tracked</div>
+          <div class="sc-value">7</div>
+          <div class="sc-detail">193 procedure codes</div>
+        </div>
+        <div class="summary-card">
+          <div class="sc-label">Top Growth Segment</div>
+          <div class="sc-value">Robotic Myomectomy</div>
+          <div class="sc-trend up">↑ 14.6% CAGR</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Key Findings</span></div>
+          <ul class="highlight-list">
+            <li><span class="highlight-bullet"></span>Robotic total hysterectomy dominates at 142K procedures/year, with continued migration from laparoscopic and open approaches</li>
+            <li><span class="highlight-bullet"></span>Robotic myomectomy is the fastest-growing segment (+14.6% CAGR), driven by fertility-preserving demand in younger patients</li>
+            <li><span class="highlight-bullet"></span>ASC migration is accelerating for sacrocolpopexy, with 16% of volume now in ambulatory settings (up from 8% in 2020)</li>
+            <li><span class="highlight-bullet"></span>Open hysterectomy continues declining (−6.8% CAGR), with remaining volume in resource-limited and complex oncology settings</li>
+            <li><span class="highlight-bullet"></span>Intuitive Surgical holds >80% installed base share; Medtronic Hugo™ gaining traction (+340% YoY placements)</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Volume by Procedure (2024)</span></div>
+          <div class="bar-chart" style="height:180px;">
+            <div class="bar-group"><div class="bar-value">142K</div><div class="bar" style="height:100%;background:#2a7d6e;"></div><div class="bar-label">Total Hyst.</div></div>
+            <div class="bar-group"><div class="bar-value">45K</div><div class="bar" style="height:32%;background:#dc2626; opacity:0.7;"></div><div class="bar-label">Open Hyst.</div></div>
+            <div class="bar-group"><div class="bar-value">39K</div><div class="bar" style="height:27%;background:#2a7d6e;"></div><div class="bar-label">Myomect.</div></div>
+            <div class="bar-group"><div class="bar-value">28K</div><div class="bar" style="height:20%;background:#2a7d6e;"></div><div class="bar-label">Sacropexy</div></div>
+            <div class="bar-group"><div class="bar-value">22K</div><div class="bar" style="height:15%;background:#2a7d6e;"></div><div class="bar-label">Endo Exc.</div></div>
+            <div class="bar-group"><div class="bar-value">19K</div><div class="bar" style="height:13%;background:#dc2626; opacity:0.7;"></div><div class="bar-label">Supracerv.</div></div>
+            <div class="bar-group"><div class="bar-value">13K</div><div class="bar" style="height:9%;background:#2a7d6e;"></div><div class="bar-label">Rad. Hyst.</div></div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#2a7d6e;"></span>Growing</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#dc2626;opacity:0.7;"></span>Declining</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="content-card-header"><span class="content-card-title">Continue Your Research</span></div>
+        <div class="jump-cards">
+          <div class="jump-card" onclick="switchTab(document.querySelector('[data-tab=patient-pathway]'))">
+            <div class="jc-icon">🔀</div>
+            <div class="jc-title">Patient Pathway</div>
+            <div class="jc-desc">Edit the clinical journey and code mappings</div>
+          </div>
+          <div class="jump-card" onclick="switchTab(document.querySelector('[data-tab=clinical-landscape]'))">
+            <div class="jc-icon">🔬</div>
+            <div class="jc-title">Clinical Landscape</div>
+            <div class="jc-desc">Epidemiology, trials, and clinical evidence</div>
+          </div>
+          <div class="jump-card" onclick="switchTab(document.querySelector('[data-tab=market-sizing]'))">
+            <div class="jc-icon">📊</div>
+            <div class="jc-title">Market Sizing</div>
+            <div class="jc-desc">Volumes, economics, and reimbursement</div>
+          </div>
+          <div class="jump-card" onclick="switchTab(document.querySelector('[data-tab=competitive]'))">
+            <div class="jc-icon">🏢</div>
+            <div class="jc-title">Competitive Intel</div>
+            <div class="jc-desc">Players, products, and market share</div>
+          </div>
+          <div class="jump-card" onclick="switchTab(document.querySelector('[data-tab=gtm]'))">
+            <div class="jc-icon">🎯</div>
+            <div class="jc-title">Go-to-Market</div>
+            <div class="jc-desc">Top HCPs, sites, and targeting data</div>
+          </div>
+          <div class="jump-card" onclick="document.getElementById('chatInput').focus()">
+            <div class="jc-icon">➕</div>
+            <div class="jc-title">Custom Analysis</div>
+            <div class="jc-desc">Ask the Research Assistant anything</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI-generated artifacts append here -->
+      <div id="artifacts-summary"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- TAB: Patient Pathway                  -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-patient-pathway">
+      <div class="info-banner">
+        <span>Patient pathway was updated. Insight tabs may be out of date.</span>
+        <button class="regen-btn">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 6a5 5 0 019-2m1 2a5 5 0 01-9 2"/><polyline points="10,1 10,4 7,4"/><polyline points="2,11 2,8 5,8"/></svg>
+          Regenerate Insights
+        </button>
+      </div>
+      <button class="add-node-btn">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg>
+        Add Node
+      </button>
+      <div class="pathway-canvas" id="pathwayCanvas">
+        <svg class="pathway-svg" id="pathwaySvg"></svg>
+        <div class="pathway-tier-label">Symptom Presentation</div>
+        <div class="pathway-tier" data-tier="0">
+          <div class="pathway-node node-diag" data-node="symptom" onclick="clickNode(this)"><span class="node-badge">Diagnosis</span><span class="node-label">Gynecological Symptom Presentation</span><span class="node-codes">15 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+        </div>
+        <div class="conn-label">initial workup</div>
+        <div class="pathway-tier-label">Diagnostic Evaluation</div>
+        <div class="pathway-tier" data-tier="1">
+          <div class="pathway-node node-proc" data-node="diagnostic" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Diagnostic Imaging &amp; Evaluation</span><span class="node-codes">14 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+        </div>
+        <div class="conn-label">differential diagnosis</div>
+        <div class="pathway-tier-label">Diagnosis</div>
+        <div class="pathway-tier" data-tier="2">
+          <div class="pathway-node node-diag" data-node="fibroids" onclick="clickNode(this)"><span class="node-badge">Diagnosis</span><span class="node-label">Benign Uterine Fibroids</span><span class="node-codes">9 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-diag" data-node="prolapse" onclick="clickNode(this)"><span class="node-badge">Diagnosis</span><span class="node-label">Uterine Prolapse / Pelvic Floor Disorder</span><span class="node-codes">24 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-diag" data-node="endo" onclick="clickNode(this)"><span class="node-badge">Diagnosis</span><span class="node-label">Endometriosis</span><span class="node-codes">18 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-diag" data-node="malignancy" onclick="clickNode(this)"><span class="node-badge">Diagnosis</span><span class="node-label">Gynecological Malignancy</span><span class="node-codes">27 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+        </div>
+        <div class="conn-label">if fibroid findings &nbsp;|&nbsp; if pelvic floor disorder &nbsp;|&nbsp; if endometriosis &nbsp;|&nbsp; if oncologic diagnosis</div>
+        <div class="pathway-tier-label">Surgical Intervention</div>
+        <div class="pathway-tier" data-tier="3">
+          <div class="pathway-node node-proc" data-node="myomectomy" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Robotic-Assisted Myomectomy</span><span class="node-codes">22 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-proc" data-node="total-hyst" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Total Hysterectomy</span><span class="node-codes">29 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-proc" data-node="supra-hyst" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Supracervical Hysterectomy</span><span class="node-codes">23 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-proc" data-node="sacro" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Sacrocolpopexy</span><span class="node-codes">11 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-proc" data-node="excision" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Endometriosis Excision</span><span class="node-codes">45 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-proc" data-node="radical-hyst" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Radical Hysterectomy &amp; Lymphadenectomy</span><span class="node-codes">15 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+          <div class="pathway-node node-proc" data-node="ooph" onclick="clickNode(this)"><span class="node-badge">Procedure</span><span class="node-label">Adrenal Surgery / Oophorectomy</span><span class="node-codes">28 codes</span><span class="node-linked">↳ Powers 5 data views</span></div>
+        </div>
+        <div class="conn-label">if fertility-preserving &nbsp;|&nbsp; standard of care &nbsp;|&nbsp; if uterine sparing &nbsp;|&nbsp; pelvic floor repair &nbsp;|&nbsp; excision/ablation &nbsp;|&nbsp; oncologic staging &nbsp;|&nbsp; adnexal pathology</div>
+        <div class="pathway-tier-label">Post-Operative</div>
+        <div class="pathway-tier" data-tier="4">
+          <div class="pathway-node node-treat" data-node="postop" onclick="clickNode(this)"><span class="node-badge">Recovery</span><span class="node-label">Post-Operative Recovery &amp; Discharge</span><span class="node-codes">20 codes</span><span class="node-linked">↳ Powers 3 data views</span></div>
+        </div>
+        <div class="conn-label">recovery protocol</div>
+        <div class="pathway-tier-label">Follow-Up</div>
+        <div class="pathway-tier" data-tier="5">
+          <div class="pathway-node node-treat" data-node="followup" onclick="clickNode(this)"><span class="node-badge">Recovery</span><span class="node-label">Follow-Up Surveillance &amp; Adjuvant Therapy</span><span class="node-codes">39 codes</span><span class="node-linked">↳ Powers 3 data views</span></div>
+        </div>
+        <div class="conn-label">ongoing monitoring</div>
+        <div class="pathway-tier-label">Long-Term</div>
+        <div class="pathway-tier" data-tier="6">
+          <div class="pathway-node node-treat" data-node="longterm" onclick="clickNode(this)"><span class="node-badge">Recovery</span><span class="node-label">Long-Term Symptom Monitoring &amp; Fertility Counseling</span><span class="node-codes">21 codes</span><span class="node-linked">↳ Powers 3 data views</span></div>
+        </div>
+      </div>
+      <div id="artifacts-patient-pathway"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- TAB: Clinical Landscape               -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-clinical-landscape">
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab(this,'cl-context')">Clinical Context</div>
+        <div class="sub-tab" onclick="switchSubTab(this,'cl-outcomes')">Health Outcomes</div>
+        <div class="sub-tab" onclick="switchSubTab(this,'cl-trials')">Clinical Trials</div>
+      </div>
+      <div class="sub-panel active" id="sub-cl-context">
+        <div class="content-card">
+          <div class="content-card-header">
+            <span class="content-card-title">Clinical Background</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button></div>
+          </div>
+          <div class="prose">
+            <h3>Epidemiology &amp; Disease Burden</h3>
+            <p>Gynecological conditions requiring surgical intervention represent a significant and growing segment of women's health. Uterine fibroids affect approximately 70–80% of women by age 50, with roughly 25–30% experiencing symptoms severe enough to warrant treatment. Endometriosis impacts an estimated 10% of reproductive-age women globally, while pelvic organ prolapse affects up to 50% of parous women.</p>
+            <h3>Classification by Condition</h3>
+            <h4>Benign Uterine Fibroids</h4>
+            <p>Leiomyomas are the most common pelvic tumors in women. Symptomatic fibroids present with heavy menstrual bleeding, pelvic pressure, and reproductive dysfunction. Treatment ranges from medical management to myomectomy (fertility-preserving) and hysterectomy (definitive).</p>
+            <h4>Uterine Prolapse &amp; Pelvic Floor Disorders</h4>
+            <p>Pelvic organ prolapse results from weakening of pelvic floor support structures. Robotic sacrocolpopexy has emerged as the gold-standard repair for apical prolapse, offering superior anatomic outcomes compared to vaginal approaches.</p>
+            <h4>Endometriosis</h4>
+            <p>Characterized by endometrial-like tissue outside the uterus, associated with chronic pelvic pain, dysmenorrhea, and infertility. The average diagnostic delay remains 7–10 years from symptom onset. Deep infiltrating endometriosis often requires complex surgical excision.</p>
+            <h4>Gynecological Malignancy</h4>
+            <p>Encompasses endometrial, cervical, ovarian, and vulvar cancers. Endometrial cancer is the most common gynecological malignancy in developed countries. Surgical staging typically involves total hysterectomy, bilateral salpingo-oophorectomy, and lymph node assessment.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-cl-outcomes">
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Procedure Group Landscape — Code Breadth</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+          </div>
+          <div class="bar-chart" style="height:180px;">
+            <div class="bar-group"><div class="bar-value">45</div><div class="bar" style="height:100%;background:#c06a2b;"></div><div class="bar-label">Endo Exc.</div></div>
+            <div class="bar-group"><div class="bar-value">39</div><div class="bar" style="height:87%;background:#2d7a54;"></div><div class="bar-label">Follow-Up</div></div>
+            <div class="bar-group"><div class="bar-value">29</div><div class="bar" style="height:64%;background:#c06a2b;"></div><div class="bar-label">Total Hyst.</div></div>
+            <div class="bar-group"><div class="bar-value">28</div><div class="bar" style="height:62%;background:#c06a2b;"></div><div class="bar-label">Oophorect.</div></div>
+            <div class="bar-group"><div class="bar-value">24</div><div class="bar" style="height:53%;background:#2d7a54;"></div><div class="bar-label">Prolapse Dx</div></div>
+            <div class="bar-group"><div class="bar-value">23</div><div class="bar" style="height:51%;background:#c06a2b;"></div><div class="bar-label">Supracerv.</div></div>
+            <div class="bar-group"><div class="bar-value">22</div><div class="bar" style="height:49%;background:#c06a2b;"></div><div class="bar-label">Myomect.</div></div>
+            <div class="bar-group"><div class="bar-value">21</div><div class="bar" style="height:47%;background:#2d7a54;"></div><div class="bar-label">Long-Term</div></div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#c06a2b;"></span>Procedure codes</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2d7a54;"></span>Diagnosis codes</div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-cl-trials">
+        <div class="search-input-wrap">
+          <svg width="16" height="16" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+          <input type="text" placeholder="Search ClinicalTrials.gov..." value="robotic-assisted gynecological surgery women's health">
+        </div>
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Clinical Trials</span></div>
+          <table class="data-table">
+            <thead><tr><th>Trial ID</th><th>Phase</th><th>Title</th><th>Status</th><th class="num">N</th></tr></thead>
+            <tbody>
+              <tr><td><a class="link" href="#">NCT05231096</a></td><td><span class="tag">III</span></td><td>Robotic vs. Laparoscopic Myomectomy: RCT</td><td>Recruiting</td><td class="num">400</td></tr>
+              <tr><td><a class="link" href="#">NCT04918420</a></td><td><span class="tag">IV</span></td><td>5-Year Outcomes of Robotic Sacrocolpopexy for POP</td><td>Active</td><td class="num">620</td></tr>
+              <tr><td><a class="link" href="#">NCT05642817</a></td><td><span class="tag">II</span></td><td>Single-Port Robotic Hysterectomy: Feasibility</td><td>Enrolling</td><td class="num">150</td></tr>
+              <tr><td><a class="link" href="#">NCT04830254</a></td><td><span class="tag">III</span></td><td>Sentinel Lymph Node Mapping in Endometrial Cancer</td><td>Completed</td><td class="num">880</td></tr>
+              <tr><td><a class="link" href="#">NCT05539001</a></td><td><span class="tag">II</span></td><td>PROs After Robotic Deep Endometriosis Excision</td><td>Recruiting</td><td class="num">250</td></tr>
+              <tr><td><a class="link" href="#">NCT04715399</a></td><td><span class="tag">IV</span></td><td>Cost-Effectiveness: Robotic vs. Open Radical Hysterectomy</td><td>Completed</td><td class="num">1,200</td></tr>
+              <tr><td><a class="link" href="#">NCT06112894</a></td><td><span class="tag">II</span></td><td>Robotic Fertility-Sparing Surgery for Early Cervical Cancer</td><td>Recruiting</td><td class="num">180</td></tr>
+              <tr><td><a class="link" href="#">NCT05873210</a></td><td><span class="tag">III</span></td><td>Multi-Center Comparison of Robotic Platforms in Benign Hysterectomy</td><td>Enrolling</td><td class="num">500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="artifacts-clinical-landscape"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- TAB: Market Sizing & Economics        -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-market-sizing">
+      <div class="source-link" onclick="switchTab(document.querySelector('[data-tab=patient-pathway]'))">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2l2 2-8 8H2v-2l8-8z"/></svg>
+        Modify source codes in Patient Pathway
+      </div>
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab(this,'ms-volumes')">Procedure Volumes</div>
+        <div class="sub-tab" onclick="switchSubTab(this,'ms-economics')">Procedure Economics</div>
+        <div class="sub-tab" onclick="switchSubTab(this,'ms-reimbursement')">Reimbursement</div>
+      </div>
+      <div class="sub-panel active" id="sub-ms-volumes">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <span class="section-label" style="margin-bottom:0;">Encounter Volume (~85% of total market)</span>
+          <div class="toggle-group">
+            <button class="toggle-opt active">Aggregate</button>
+            <button class="toggle-opt" onclick="this.classList.add('active');this.previousElementSibling.classList.remove('active');">Individual Codes</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="content-card">
+            <div class="content-card-header"><span class="content-card-title">Procedure Groups</span>
+              <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+            </div>
+            <div class="bar-chart" style="height:160px;">
+              <div class="bar-group"><div class="bar-value">142K</div><div class="bar" style="height:100%;background:#c06a2b;"></div><div class="bar-label">Total Hyst.</div></div>
+              <div class="bar-group"><div class="bar-value">39K</div><div class="bar" style="height:27%;background:#c06a2b;"></div><div class="bar-label">Myomect.</div></div>
+              <div class="bar-group"><div class="bar-value">28K</div><div class="bar" style="height:20%;background:#c06a2b;"></div><div class="bar-label">Sacropexy</div></div>
+              <div class="bar-group"><div class="bar-value">22K</div><div class="bar" style="height:15%;background:#c06a2b;"></div><div class="bar-label">Endo Exc.</div></div>
+              <div class="bar-group"><div class="bar-value">19K</div><div class="bar" style="height:13%;background:#c06a2b;"></div><div class="bar-label">Supracerv.</div></div>
+              <div class="bar-group"><div class="bar-value">13K</div><div class="bar" style="height:9%;background:#c06a2b;"></div><div class="bar-label">Rad. Hyst.</div></div>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><span class="content-card-title">Volume by Setting</span></div>
+            <div class="bar-chart" style="height:160px;">
+              <div class="bar-group"><div class="bar-value">52%</div><div class="bar" style="height:100%;background:#2a7d6e;"></div><div class="bar-label">Outpatient</div></div>
+              <div class="bar-group"><div class="bar-value">28%</div><div class="bar" style="height:54%;background:#3b82f6;"></div><div class="bar-label">Inpatient</div></div>
+              <div class="bar-group"><div class="bar-value">16%</div><div class="bar" style="height:31%;background:#f59e0b;"></div><div class="bar-label">ASC</div></div>
+              <div class="bar-group"><div class="bar-value">4%</div><div class="bar" style="height:8%;background:#8b5cf6;"></div><div class="bar-label">Office</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-ms-economics">
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Robotic GYN Procedure Volume by Setting (Quarterly)</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+          </div>
+          <div class="chart-placeholder" style="height:260px;">
+            <svg width="100%" height="100%" viewBox="0 0 700 240" preserveAspectRatio="none" style="padding:20px;">
+              <line x1="40" y1="30" x2="40" y2="200" stroke="#e2e5ea" stroke-width="1"/>
+              <line x1="40" y1="200" x2="680" y2="200" stroke="#e2e5ea" stroke-width="1"/>
+              <line x1="40" y1="158" x2="680" y2="158" stroke="#f0f1f3" stroke-width="0.5"/>
+              <line x1="40" y1="116" x2="680" y2="116" stroke="#f0f1f3" stroke-width="0.5"/>
+              <line x1="40" y1="74" x2="680" y2="74" stroke="#f0f1f3" stroke-width="0.5"/>
+              <text x="35" y="203" text-anchor="end" font-size="9" fill="#999">0</text>
+              <text x="35" y="161" text-anchor="end" font-size="9" fill="#999">25K</text>
+              <text x="35" y="119" text-anchor="end" font-size="9" fill="#999">50K</text>
+              <text x="35" y="77" text-anchor="end" font-size="9" fill="#999">75K</text>
+              <polyline points="60,170 140,160 220,148 300,135 380,120 460,108 540,95 620,82" fill="none" stroke="#2a7d6e" stroke-width="2"/>
+              <polyline points="60,155 140,158 220,162 300,165 380,170 460,172 540,175 620,178" fill="none" stroke="#3b82f6" stroke-width="2"/>
+              <polyline points="60,190 140,186 220,180 300,174 380,165 460,158 540,148 620,140" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <polyline points="60,196 140,195 220,194 300,193 380,192 460,192 540,191 620,190" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+              <text x="60" y="218" text-anchor="middle" font-size="9" fill="#999">Q1'21</text>
+              <text x="220" y="218" text-anchor="middle" font-size="9" fill="#999">Q1'22</text>
+              <text x="380" y="218" text-anchor="middle" font-size="9" fill="#999">Q1'23</text>
+              <text x="540" y="218" text-anchor="middle" font-size="9" fill="#999">Q1'24</text>
+              <text x="620" y="218" text-anchor="middle" font-size="9" fill="#999">Q3'24</text>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#2a7d6e;"></span>Outpatient HOPD</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span>Inpatient</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span>ASC</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span>Office</div>
+          </div>
+          <p style="font-size:11px;color:#999;margin-top:8px;">Source: CMS published fee schedule data, estimated quarterly volumes 2021–2024</p>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-ms-reimbursement">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <span class="section-label" style="margin-bottom:0;">Estimated Medicare Reimbursement by Setting</span>
+          <div class="toggle-group">
+            <button class="toggle-opt active">Bucketed</button>
+            <button class="toggle-opt">Median</button>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Reimbursement by Care Setting</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+          </div>
+          <div class="bar-chart" style="height:200px;gap:24px;">
+            <div class="bar-group"><div class="bar-value">$12,400</div><div class="bar" style="height:100%;background:#3b82f6;"></div><div class="bar-label">Hospital</div></div>
+            <div class="bar-group"><div class="bar-value">$8,200</div><div class="bar" style="height:66%;background:#f59e0b;"></div><div class="bar-label">ASC</div></div>
+            <div class="bar-group"><div class="bar-value">$3,800</div><div class="bar" style="height:31%;background:#8b5cf6;"></div><div class="bar-label">Office</div></div>
+            <div class="bar-group"><div class="bar-value">$6,100</div><div class="bar" style="height:49%;background:#999;"></div><div class="bar-label">Other</div></div>
+          </div>
+        </div>
+      </div>
+      <div id="artifacts-market-sizing"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- TAB: Competitive Intelligence         -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-competitive">
+      <div class="source-link" onclick="switchTab(document.querySelector('[data-tab=patient-pathway]'))">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2l2 2-8 8H2v-2l8-8z"/></svg>
+        Modify source codes in Patient Pathway
+      </div>
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab(this,'ci-overview')">Market Overview</div>
+        <div class="sub-tab" onclick="switchSubTab(this,'ci-products')">Products &amp; Devices</div>
+      </div>
+      <div class="sub-panel active" id="sub-ci-overview">
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Procedure Volume, Growth &amp; Trajectory</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Procedure Group</th><th class="num">2024 Vol.</th><th class="num">CAGR</th><th>Trajectory</th></tr></thead>
+            <tbody>
+              <tr><td>Total Hysterectomy (Robotic)</td><td class="num">142,300</td><td class="num positive">+8.2%</td><td>Steady growth — migrating from laparoscopic</td></tr>
+              <tr><td>Robotic Myomectomy</td><td class="num">38,700</td><td class="num positive">+14.6%</td><td>High growth — fertility-preserving demand</td></tr>
+              <tr><td>Sacrocolpopexy (Robotic)</td><td class="num">28,400</td><td class="num positive">+11.3%</td><td>Growing — replacing mesh-based repairs</td></tr>
+              <tr><td>Endometriosis Excision</td><td class="num">22,100</td><td class="num positive">+9.8%</td><td>Expanding — improved diagnostics</td></tr>
+              <tr><td>Radical Hysterectomy (Robotic)</td><td class="num">12,800</td><td class="num positive">+5.1%</td><td>Moderate growth — staging applications</td></tr>
+              <tr><td>Supracervical Hysterectomy</td><td class="num">18,500</td><td class="num negative">−2.3%</td><td>Declining — shift to total hysterectomy</td></tr>
+              <tr><td>Open Hysterectomy</td><td class="num">45,200</td><td class="num negative">−6.8%</td><td>Declining — displaced by robotic/MIS</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Key Observations</span></div>
+          <div class="prose">
+            <p><strong>Market leader:</strong> Robotic total hysterectomy dominates at 142K procedures/year. Intuitive Surgical's da Vinci platform holds >80% installed base share.</p>
+            <p><strong>Fastest-growing:</strong> Robotic myomectomy (+14.6% CAGR) driven by fertility-preserving demand and improved surgeon confidence with robotic suturing.</p>
+            <p><strong>Emerging:</strong> Robotic sacrocolpopexy gaining post-mesh-ban traction. ASC migration accelerating.</p>
+            <p><strong>Declining:</strong> Open hysterectomy (−6.8% CAGR) concentrated in resource-limited settings.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-ci-products">
+        <div class="summary-cards">
+          <div class="summary-card"><div class="sc-label">Market Leader</div><div class="sc-value">Intuitive Surgical</div><div class="sc-detail">da Vinci Xi — 82% installed base</div></div>
+          <div class="summary-card"><div class="sc-label">Fastest-Growing</div><div class="sc-value">Medtronic</div><div class="sc-detail">Hugo™ RAS — +340% YoY placements</div></div>
+          <div class="summary-card"><div class="sc-label">Most Declining</div><div class="sc-value">Legacy Lap. Systems</div><div class="sc-detail">Standard laparoscopic — −8.2% CAGR</div></div>
+        </div>
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Market Share by Manufacturer</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+          </div>
+          <div class="bar-chart" style="height:170px;gap:20px;">
+            <div class="bar-group"><div class="bar-value">82%</div><div class="bar" style="height:100%;background:#2a7d6e;"></div><div class="bar-label">Intuitive</div></div>
+            <div class="bar-group"><div class="bar-value">8%</div><div class="bar" style="height:10%;background:#3b82f6;"></div><div class="bar-label">Medtronic</div></div>
+            <div class="bar-group"><div class="bar-value">4%</div><div class="bar" style="height:5%;background:#f59e0b;"></div><div class="bar-label">J&J / Ottava</div></div>
+            <div class="bar-group"><div class="bar-value">3%</div><div class="bar" style="height:4%;background:#8b5cf6;"></div><div class="bar-label">CMR Surgical</div></div>
+            <div class="bar-group"><div class="bar-value">3%</div><div class="bar" style="height:4%;background:#999;"></div><div class="bar-label">Other</div></div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Device Explorer</span></div>
+          <div style="display:flex;gap:16px;margin-bottom:16px;">
+            <div style="flex:1;"><div class="rf-field-label" style="margin-bottom:6px;">Manufacturer</div><select class="gf-select" style="width:100%;font-size:13px;padding:8px 12px;"><option>Intuitive Surgical</option><option>Medtronic</option><option>Johnson &amp; Johnson</option></select></div>
+            <div style="flex:1;"><div class="rf-field-label" style="margin-bottom:6px;">Device</div><select class="gf-select" style="width:100%;font-size:13px;padding:8px 12px;"><option>da Vinci Xi</option><option>da Vinci SP</option><option>da Vinci 5</option></select></div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Attribute</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>FDA Clearance</td><td>510(k) — K140725</td></tr>
+              <tr><td>Installed Base (US)</td><td>~4,700 systems</td></tr>
+              <tr><td>GYN Applications</td><td>Hysterectomy, Myomectomy, Sacrocolpopexy, Oncology staging</td></tr>
+              <tr><td>Per-Case Cost</td><td>$3,200–$4,800 (instrument/disposable)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="artifacts-competitive"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- TAB: Go-to-Market                     -->
+    <!-- ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-gtm">
+      <div class="source-link" onclick="switchTab(document.querySelector('[data-tab=patient-pathway]'))">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2l2 2-8 8H2v-2l8-8z"/></svg>
+        Modify source codes in Patient Pathway
+      </div>
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab(this,'gtm-hcps')">Top HCPs</div>
+        <div class="sub-tab" onclick="switchSubTab(this,'gtm-socs')">Top Sites of Care</div>
+        <div class="sub-tab" onclick="switchSubTab(this,'gtm-soc-analysis')">Standard of Care</div>
+      </div>
+      <div class="sub-panel active" id="sub-gtm-hcps">
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Top Healthcare Providers by Procedure Volume (2024)</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>HCP Name</th><th>Specialty</th><th class="num">Volume</th><th class="num">% Total</th><th class="num">Pubs</th><th>Primary Site</th><th>Tier</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><a class="link" href="#">Dr. Sarah Chen</a></td><td>GYN Oncology</td><td class="num">342</td><td class="num">1.2%</td><td class="num">28</td><td>Mayo Clinic</td><td><span class="tag">1</span></td></tr>
+              <tr><td>2</td><td><a class="link" href="#">Dr. Michael Rivera</a></td><td>MIS GYN</td><td class="num">318</td><td class="num">1.1%</td><td class="num">15</td><td>Cleveland Clinic</td><td><span class="tag">1</span></td></tr>
+              <tr><td>3</td><td><a class="link" href="#">Dr. Lisa Nguyen</a></td><td>REI</td><td class="num">287</td><td class="num">1.0%</td><td class="num">42</td><td>Johns Hopkins</td><td><span class="tag">1</span></td></tr>
+              <tr><td>4</td><td><a class="link" href="#">Dr. James Park</a></td><td>GYN Oncology</td><td class="num">265</td><td class="num">0.9%</td><td class="num">19</td><td>MD Anderson</td><td><span class="tag">1</span></td></tr>
+              <tr><td>5</td><td><a class="link" href="#">Dr. Emily Foster</a></td><td>Urogynecology</td><td class="num">248</td><td class="num">0.9%</td><td class="num">31</td><td>Brigham & Women's</td><td><span class="tag">1</span></td></tr>
+              <tr><td>6</td><td><a class="link" href="#">Dr. Robert Kim</a></td><td>MIS GYN</td><td class="num">231</td><td class="num">0.8%</td><td class="num">8</td><td>Cedars-Sinai</td><td><span class="tag">2</span></td></tr>
+              <tr><td>7</td><td><a class="link" href="#">Dr. Amanda Brooks</a></td><td>GYN Surgery</td><td class="num">219</td><td class="num">0.8%</td><td class="num">22</td><td>Mass General</td><td><span class="tag">2</span></td></tr>
+              <tr><td>8</td><td><a class="link" href="#">Dr. David Ortiz</a></td><td>Urogynecology</td><td class="num">204</td><td class="num">0.7%</td><td class="num">14</td><td>NYU Langone</td><td><span class="tag">2</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-gtm-socs">
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Top Sites of Care by Procedure Volume (2024)</span>
+            <div class="chart-actions"><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Site of Care</th><th>Location</th><th>Type</th><th class="num">Volume</th><th class="num">% Total</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><a class="link" href="#">Mayo Clinic — Rochester</a></td><td>Rochester, MN</td><td><span class="tag">Hospital</span></td><td class="num">4,210</td><td class="num">1.5%</td></tr>
+              <tr><td>2</td><td><a class="link" href="#">Cleveland Clinic</a></td><td>Cleveland, OH</td><td><span class="tag">Hospital</span></td><td class="num">3,870</td><td class="num">1.4%</td></tr>
+              <tr><td>3</td><td><a class="link" href="#">Johns Hopkins Hospital</a></td><td>Baltimore, MD</td><td><span class="tag">Hospital</span></td><td class="num">3,540</td><td class="num">1.3%</td></tr>
+              <tr><td>4</td><td><a class="link" href="#">Brigham and Women's</a></td><td>Boston, MA</td><td><span class="tag">Hospital</span></td><td class="num">3,180</td><td class="num">1.1%</td></tr>
+              <tr><td>5</td><td><a class="link" href="#">Cedars-Sinai</a></td><td>Los Angeles, CA</td><td><span class="tag">Hospital</span></td><td class="num">2,950</td><td class="num">1.1%</td></tr>
+              <tr><td>6</td><td><a class="link" href="#">Northwestern Memorial</a></td><td>Chicago, IL</td><td><span class="tag">Hospital</span></td><td class="num">2,680</td><td class="num">1.0%</td></tr>
+              <tr><td>7</td><td><a class="link" href="#">SCA Health — Dallas</a></td><td>Dallas, TX</td><td><span class="tag">ASC</span></td><td class="num">1,420</td><td class="num">0.5%</td></tr>
+              <tr><td>8</td><td><a class="link" href="#">USPI — Phoenix</a></td><td>Phoenix, AZ</td><td><span class="tag">ASC</span></td><td class="num">1,180</td><td class="num">0.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-gtm-soc-analysis">
+        <div class="config-row">
+          <span class="config-label">Follow Up Days:</span>
+          <input type="number" class="config-input" value="30">
+          <span style="font-size:12px;color:#888;">Timeframe: 2020–2024</span>
+        </div>
+        <div class="content-card">
+          <div class="content-card-header"><span class="content-card-title">Diagnosis → Procedure Conversion Rates</span></div>
+          <table class="data-table">
+            <thead><tr><th>Diagnosis Group</th><th>Procedure Received</th><th class="num">Conversion</th><th class="num">Avg. Days</th></tr></thead>
+            <tbody>
+              <tr><td>Benign Uterine Fibroids</td><td>Robotic Myomectomy</td><td class="num">18.4%</td><td class="num">22</td></tr>
+              <tr><td>Benign Uterine Fibroids</td><td>Total Hysterectomy</td><td class="num">34.7%</td><td class="num">28</td></tr>
+              <tr><td>Uterine Prolapse / PFD</td><td>Sacrocolpopexy</td><td class="num">22.1%</td><td class="num">35</td></tr>
+              <tr><td>Endometriosis</td><td>Endometriosis Excision</td><td class="num">15.8%</td><td class="num">42</td></tr>
+              <tr><td>Endometriosis</td><td>Total Hysterectomy</td><td class="num">8.3%</td><td class="num">68</td></tr>
+              <tr><td>Gyn Malignancy</td><td>Radical Hysterectomy</td><td class="num">41.2%</td><td class="num">14</td></tr>
+              <tr><td>Gyn Malignancy</td><td>Oophorectomy</td><td class="num">28.6%</td><td class="num">18</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="artifacts-gtm"></div>
+    </div>
+
+  </div><!-- /center-content -->
+
+  <!-- ── Right Panel: Research Assistant ──── -->
+  <div class="right-panel">
+    <div class="rp-header">
+      <svg width="16" height="16" fill="none" stroke="#2a7d6e" stroke-width="1.5" stroke-linecap="round"><path d="M10 2l2 2-8 8H2v-2l8-8z"/></svg>
+      <span>Research Assistant</span>
+    </div>
+    <div class="rp-body" id="rpBody">
+      <div class="chat-messages" id="chatMessages">
+        <!-- Welcome state -->
+        <div id="welcomeState">
+          <div class="chat-welcome">
+            <div class="chat-welcome-title">How can I help with your research?</div>
+            <div class="chat-welcome-sub">Ask a question or choose a suggested topic below. Results will appear in your workspace.</div>
+          </div>
+          <div class="rp-context-label" id="rpContextLabel">Suggested for: Summary</div>
+          <div id="rpTopics"></div>
+        </div>
+      </div>
+    </div>
+    <div class="rp-chat">
+      <div class="chat-input-wrap">
+        <input type="text" id="chatInput" placeholder="Ask about your research..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="chat-send" onclick="sendMessage()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="7" y2="7"/><polygon points="12,2 8,14 7,7 1,6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Zoom Controls -->
+<div class="zoom-controls" id="zoomControls">
+  <button class="zoom-btn" onclick="zoomIn()" title="Zoom in">+</button>
+  <button class="zoom-btn" onclick="zoomOut()" title="Zoom out">−</button>
+  <button class="zoom-btn" onclick="zoomFit()" title="Fit to screen">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="10" height="10" rx="1"/><polyline points="5,2 2,2 2,5"/><polyline points="9,12 12,12 12,9"/></svg>
+  </button>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   State
+   ═══════════════════════════════════════════════ */
+let currentTab = 'summary';
+let conversationStarted = false;
+let artifactCounter = 0;
+let isProcessing = false;
+
+const tabNames = {
+  'summary':'Summary', 'patient-pathway':'Patient Pathway',
+  'clinical-landscape':'Clinical Landscape', 'market-sizing':'Market Sizing',
+  'competitive':'Competitive Intelligence', 'gtm':'Go-to-Market'
+};
+
+/* ═══════════════════════════════════════════════
+   Contextual Suggested Topics
+   ═══════════════════════════════════════════════ */
+const topicsByTab = {
+  'summary': [
+    { title: 'Summarize this market', desc: 'Get a narrative overview of the full research project' },
+    { title: 'What are the biggest opportunities?', desc: 'High-growth segments and unmet needs' },
+    { title: 'Compare to adjacent markets', desc: 'How does this space compare to related therapeutic areas?' },
+    { title: 'Export executive summary', desc: 'Generate a shareable summary for stakeholders' }
+  ],
+  'patient-pathway': [
+    { title: 'Suggest pathway branches', desc: 'AI-recommended nodes based on clinical literature' },
+    { title: 'Validate clinical logic', desc: 'Check pathway against treatment guidelines' },
+    { title: 'Add procedure codes', desc: 'Find and map CPT/HCPCS codes to a node' },
+    { title: 'Expand the pathway', desc: 'Suggest pre-diagnostic or post-discharge stages' }
+  ],
+  'clinical-landscape': [
+    { title: 'Summarize clinical evidence', desc: 'Key trial findings and evidence quality' },
+    { title: 'What are the unmet needs?', desc: 'Gaps in current treatment approaches' },
+    { title: 'Patient population sizing', desc: 'Epidemiology-based addressable population' },
+    { title: 'Guideline recommendations', desc: 'What do ACOG/SGO guidelines say?' }
+  ],
+  'market-sizing': [
+    { title: 'Size the total market', desc: 'TAM/SAM/SOM with methodology' },
+    { title: 'Project future volumes', desc: 'Volume forecasts with growth assumptions' },
+    { title: 'Build a financial model', desc: 'Revenue projections by procedure and setting' },
+    { title: 'Analyze site-of-care migration', desc: 'Inpatient → ASC trends and drivers' }
+  ],
+  'competitive': [
+    { title: 'White space analysis', desc: 'Where are the gaps competitors aren\'t filling?' },
+    { title: 'Pipeline threat assessment', desc: 'Upcoming devices and competitive entries' },
+    { title: 'Share trend analysis', desc: 'How are shares shifting between platforms?' },
+    { title: 'Compare device economics', desc: 'Per-case costs across robotic platforms' }
+  ],
+  'gtm': [
+    { title: 'Build a target list', desc: 'Top HCPs and sites by opportunity score' },
+    { title: 'Territory planning', desc: 'Geographic volume concentration analysis' },
+    { title: 'Referral pattern analysis', desc: 'How patients flow between providers' },
+    { title: 'Site conversion strategy', desc: 'Which sites are ripe for platform adoption?' }
+  ]
+};
+
+function updateTopics() {
+  const topics = topicsByTab[currentTab] || topicsByTab['summary'];
+  document.getElementById('rpContextLabel').textContent = 'Suggested for: ' + (tabNames[currentTab] || 'Summary');
+  const container = document.getElementById('rpTopics');
+  container.innerHTML = topics.map(t =>
+    `<div class="topic-card" onclick="handleTopicClick('${t.title.replace(/'/g,"\\'")}')"><div class="topic-title">${t.title}</div><div class="topic-desc">${t.desc}</div></div>`
+  ).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   Chat Message Helpers
+   ═══════════════════════════════════════════════ */
+const chatEl = document.getElementById('chatMessages');
+
+function scrollChatBottom() {
+  const body = document.getElementById('rpBody');
+  setTimeout(() => body.scrollTop = body.scrollHeight, 50);
+}
+
+function addUserBubble(text) {
+  if (!conversationStarted) {
+    conversationStarted = true;
+    const welcome = document.getElementById('welcomeState');
+    if (welcome) welcome.style.display = 'none';
+  }
+  const div = document.createElement('div');
+  div.className = 'chat-msg chat-msg-user';
+  div.textContent = text;
+  chatEl.appendChild(div);
+  scrollChatBottom();
+}
+
+function addTypingDots() {
+  const div = document.createElement('div');
+  div.className = 'chat-msg chat-msg-assistant';
+  div.id = 'typingDots';
+  div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  chatEl.appendChild(div);
+  scrollChatBottom();
+  return div;
+}
+
+function removeTypingDots() {
+  const el = document.getElementById('typingDots');
+  if (el) el.remove();
+}
+
+function addAssistantMessage(html) {
+  const div = document.createElement('div');
+  div.className = 'chat-msg chat-msg-assistant';
+  div.innerHTML = html;
+  chatEl.appendChild(div);
+  scrollChatBottom();
+  return div;
+}
+
+function addStepsMessage(steps) {
+  const id = 'steps-' + Date.now();
+  const div = document.createElement('div');
+  div.className = 'chat-msg chat-msg-assistant';
+  div.id = id;
+  div.innerHTML = '<div class="chat-steps">' + steps.map((s,i) =>
+    `<div class="chat-step pending" data-idx="${i}"><span class="chat-step-icon"></span><span>${s}</span></div>`
+  ).join('') + '</div>';
+  chatEl.appendChild(div);
+  scrollChatBottom();
+  return { el: div, id, count: steps.length };
+}
+
+function animateSteps(stepsRef, callback) {
+  let i = 0;
+  const checkSvg = '<svg width="14" height="14" fill="none" stroke="#2a7d6e" stroke-width="2" stroke-linecap="round"><polyline points="3,7 6,10 11,4"/></svg>';
+  const stepEls = stepsRef.el.querySelectorAll('.chat-step');
+  function next() {
+    if (i > 0) {
+      stepEls[i-1].classList.remove('active');
+      stepEls[i-1].classList.add('done');
+      stepEls[i-1].querySelector('.chat-step-icon').innerHTML = checkSvg;
+    }
+    if (i < stepsRef.count) {
+      stepEls[i].classList.remove('pending');
+      stepEls[i].classList.add('active');
+      stepEls[i].querySelector('.chat-step-icon').innerHTML = '<div class="spinner"></div>';
+      i++;
+      scrollChatBottom();
+      setTimeout(next, 600 + Math.random() * 400);
+    } else {
+      if (callback) callback();
+    }
+  }
+  next();
+}
+
+function addConfirmation(text, artifactId) {
+  const div = document.createElement('div');
+  div.className = 'chat-confirm';
+  div.innerHTML = `<div class="confirm-card"><svg width="14" height="14" fill="none" stroke="#2a7d6e" stroke-width="2" stroke-linecap="round"><polyline points="3,7 6,10 11,4"/></svg> ${text} <span class="scroll-link" onclick="scrollToArtifact('${artifactId}')">View ↓</span></div>`;
+  chatEl.appendChild(div);
+  scrollChatBottom();
+}
+
+function addClarifyQuestion(question, options, onSubmit) {
+  const div = document.createElement('div');
+  div.className = 'chat-clarify';
+  let selectedIdx = -1;
+  div.innerHTML = `
+    <div class="clarify-card">
+      <div class="clarify-question">${question}</div>
+      <div class="clarify-options">
+        ${options.map((o,i) => `<div class="clarify-option" data-idx="${i}" onclick="selectClarifyOption(this)"><span class="clarify-radio"></span><span>${o}</span></div>`).join('')}
+        <div class="clarify-freeform">
+          <span class="clarify-radio"></span>
+          <input type="text" placeholder="Something else..." onfocus="this.parentElement.click()" oninput="enableClarifySubmit()">
+        </div>
+      </div>
+      <button class="clarify-submit" id="clarifySubmitBtn" onclick="submitClarify()">Submit</button>
+    </div>
+  `;
+  chatEl.appendChild(div);
+  scrollChatBottom();
+
+  window._clarifyDiv = div;
+  window._clarifyCallback = onSubmit;
+}
+
+function selectClarifyOption(el) {
+  const card = el.closest('.clarify-card');
+  card.querySelectorAll('.clarify-option, .clarify-freeform').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  enableClarifySubmit();
+}
+
+function enableClarifySubmit() {
+  const card = window._clarifyDiv.querySelector('.clarify-card');
+  const hasSelection = card.querySelector('.clarify-option.selected, .clarify-freeform.selected');
+  const btn = document.getElementById('clarifySubmitBtn');
+  if (hasSelection) {
+    btn.classList.add('enabled');
+  }
+}
+
+function submitClarify() {
+  const btn = document.getElementById('clarifySubmitBtn');
+  if (!btn.classList.contains('enabled')) return;
+
+  const card = window._clarifyDiv.querySelector('.clarify-card');
+  const selected = card.querySelector('.clarify-option.selected');
+  const freeform = card.querySelector('.clarify-freeform.selected');
+  let answer = '';
+  if (selected) {
+    answer = selected.querySelector('span:last-child').textContent;
+  } else if (freeform) {
+    answer = freeform.querySelector('input').value || 'Custom input';
+  }
+
+  // Disable the clarify card
+  card.style.opacity = '0.6';
+  card.style.pointerEvents = 'none';
+
+  // Show user's answer as a bubble
+  addUserBubble(answer);
+
+  if (window._clarifyCallback) {
+    window._clarifyCallback(answer);
+  }
+}
+
+function addFollowupTopics() {
+  const topics = topicsByTab[currentTab] || topicsByTab['summary'];
+  const div = document.createElement('div');
+  div.className = 'chat-followup-topics';
+  div.innerHTML = '<div class="chat-followup-label">Continue exploring</div>' +
+    topics.slice(0, 3).map(t =>
+      `<div class="topic-card" onclick="handleTopicClick('${t.title.replace(/'/g,"\\'")}')"><div class="topic-title">${t.title}</div><div class="topic-desc">${t.desc}</div></div>`
+    ).join('');
+  chatEl.appendChild(div);
+  scrollChatBottom();
+}
+
+/* ═══════════════════════════════════════════════
+   Center Panel: Insert Artifact
+   ═══════════════════════════════════════════════ */
+function insertArtifact(targetTab, cardHtml, artifactId) {
+  const container = document.getElementById('artifacts-' + targetTab);
+  if (!container) return;
+  // Clear highlight from any previously highlighted artifact
+  document.querySelectorAll('.artifact-highlight').forEach(el => {
+    el.classList.remove('artifact-highlight');
+    el.classList.remove('artifact-highlight-fading');
+  });
+  const wrapper = document.createElement('div');
+  wrapper.id = artifactId;
+  wrapper.className = 'content-card artifact-new artifact-highlight';
+  wrapper.innerHTML = `<div class="artifact-badge"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2l2 2-8 8H2v-2l8-8z"/></svg> Generated by Research Assistant</div>` + cardHtml;
+  container.appendChild(wrapper);
+  // Keep the green border for 2 minutes, then fade it out over 3 seconds
+  setTimeout(() => {
+    wrapper.classList.add('artifact-highlight-fading');
+    wrapper.classList.remove('artifact-highlight');
+  }, 120000);
+}
+
+function scrollToArtifact(artifactId) {
+  const el = document.getElementById(artifactId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Re-pulse the highlight briefly when scrolling to it
+  el.classList.remove('artifact-highlight-fading');
+  el.classList.add('artifact-highlight');
+}
+
+/* ═══════════════════════════════════════════════
+   Response Scenarios
+   ═══════════════════════════════════════════════ */
+const artifactTemplates = {
+  'Build a financial model': {
+    needsClarification: true,
+    clarifyQuestion: 'What type of device is being analyzed, and what is the approximate cost?',
+    clarifyOptions: [
+      'Implant or disposable — under $500/case',
+      'Implant or disposable — $500-$5,000/case',
+      'Capital equipment or high-value implant — $5,000+/case'
+    ],
+    steps: ['Queried product pricing for procedure groups', 'Queried reimbursement and payer mix data', 'Analyzed site-of-care economics', 'Built revenue projection model'],
+    targetTab: 'market-sizing',
+    confirmText: 'Financial Model added to Market Sizing',
+    cardHtml: `
+      <div class="content-card-header"><span class="content-card-title">Financial Model — Robotic GYN Capital Equipment ($5,000+/case)</span>
+        <div class="chart-actions"><button class="chart-action-btn" title="Copy"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1"/></svg></button><button class="chart-action-btn" title="Download"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2v8m0 0l-3-3m3 3l3-3M2 13h10"/></svg></button></div>
+      </div>
+      <table class="data-table" style="margin-bottom:16px;">
+        <thead><tr><th>Segment</th><th class="num">2024 Vol.</th><th class="num">Rev/Case</th><th class="num">2024 Revenue</th><th class="num">2027E Revenue</th><th class="num">CAGR</th></tr></thead>
+        <tbody>
+          <tr><td>Total Hysterectomy</td><td class="num">142,300</td><td class="num">$4,200</td><td class="num">$597.7M</td><td class="num">$756.4M</td><td class="num positive">+8.2%</td></tr>
+          <tr><td>Robotic Myomectomy</td><td class="num">38,700</td><td class="num">$4,600</td><td class="num">$178.0M</td><td class="num">$267.8M</td><td class="num positive">+14.6%</td></tr>
+          <tr><td>Sacrocolpopexy</td><td class="num">28,400</td><td class="num">$3,800</td><td class="num">$107.9M</td><td class="num">$148.6M</td><td class="num positive">+11.3%</td></tr>
+          <tr><td>Endometriosis Excision</td><td class="num">22,100</td><td class="num">$4,100</td><td class="num">$90.6M</td><td class="num">$120.3M</td><td class="num positive">+9.8%</td></tr>
+          <tr><td>Radical Hysterectomy</td><td class="num">12,800</td><td class="num">$5,200</td><td class="num">$66.6M</td><td class="num">$77.0M</td><td class="num positive">+5.1%</td></tr>
+          <tr style="font-weight:600;border-top:2px solid #e2e5ea;"><td>Total Addressable</td><td class="num">244,300</td><td class="num">—</td><td class="num">$1.04B</td><td class="num">$1.37B</td><td class="num positive">+9.5%</td></tr>
+        </tbody>
+      </table>
+      <div class="prose"><p style="font-size:12px;color:#888;">Assumes capital equipment per-case cost of $3,800–$5,200 (instrument & disposable). Revenue projections use segment-specific CAGR rates applied to 2024 baseline volumes. Excludes service contracts and capital depreciation.</p></div>
+    `
+  },
+  'What are the biggest opportunities?': {
+    needsClarification: false,
+    steps: ['Analyzed growth trajectories across 7 procedure groups', 'Evaluated competitive white space', 'Cross-referenced site-of-care migration trends'],
+    targetTab: 'summary',
+    confirmText: 'Opportunity Analysis added to Summary',
+    cardHtml: `
+      <div class="content-card-header"><span class="content-card-title">Top Market Expansion Opportunities</span></div>
+      <table class="data-table" style="margin-bottom:16px;">
+        <thead><tr><th>#</th><th>Opportunity</th><th>Why It Matters</th><th class="num">Est. Value</th><th class="num">Urgency</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Robotic Myomectomy Adoption</strong></td><td>Fastest-growing segment; fertility-preserving demand rising in women 25–40</td><td class="num">$267M by '27</td><td class="num"><span style="color:#dc2626;font-weight:600;">High</span></td></tr>
+          <tr><td>2</td><td><strong>ASC Migration — Sacrocolpopexy</strong></td><td>16% → 30% expected ASC shift; cost advantage drives payer preference</td><td class="num">$44M incremental</td><td class="num"><span style="color:#dc2626;font-weight:600;">High</span></td></tr>
+          <tr><td>3</td><td><strong>Hugo™ Competitive Response</strong></td><td>Medtronic +340% YoY placements; defensive strategy needed at key accounts</td><td class="num">At risk: $82M</td><td class="num"><span style="color:#f59e0b;font-weight:600;">Medium</span></td></tr>
+          <tr><td>4</td><td><strong>Single-Port Hysterectomy</strong></td><td>Emerging procedure with cosmetic & recovery benefits; early clinical data strong</td><td class="num">$120M by '28</td><td class="num"><span style="color:#f59e0b;font-weight:600;">Medium</span></td></tr>
+          <tr><td>5</td><td><strong>Deep Endometriosis Excision</strong></td><td>Underserved; 7-year diagnostic delay creates large undiagnosed pipeline</td><td class="num">$120M by '27</td><td class="num"><span style="color:#16a34a;font-weight:600;">Watch</span></td></tr>
+        </tbody>
+      </table>
+      <div class="prose"><p style="font-size:12px;color:#888;">Opportunities ranked by estimated revenue impact and competitive urgency. Values represent estimated annual device revenue at maturity.</p></div>
+    `
+  },
+  'Summarize clinical evidence': {
+    needsClarification: false,
+    steps: ['Scanned 2,800+ publications from PubMed', 'Analyzed 14 active/completed clinical trials', 'Extracted Level I–II evidence summaries'],
+    targetTab: 'clinical-landscape',
+    confirmText: 'Evidence Summary added to Clinical Landscape',
+    cardHtml: `
+      <div class="content-card-header"><span class="content-card-title">Clinical Evidence Summary</span></div>
+      <div class="prose">
+        <h3>Level I Evidence (RCTs & Meta-Analyses)</h3>
+        <ul>
+          <li><strong>Robotic vs. Laparoscopic Hysterectomy:</strong> Non-inferior outcomes, shorter learning curve, higher cost ($1,800 premium/case). 3 RCTs, 2 meta-analyses. <em>Cochrane 2023.</em></li>
+          <li><strong>Robotic Sacrocolpopexy vs. Open:</strong> Equivalent anatomic outcomes at 5 years, reduced length of stay (1.2 vs 2.8 days), lower blood loss. <em>JAMA Surgery 2022.</em></li>
+        </ul>
+        <h3>Level II Evidence (Prospective Cohorts)</h3>
+        <ul>
+          <li><strong>Robotic Myomectomy:</strong> Fertility outcomes comparable to open approach; 68% live birth rate within 24 months. Larger fibroids (>8cm) favor robotic over laparoscopic. <em>Fertil Steril 2023.</em></li>
+          <li><strong>Single-Port Hysterectomy:</strong> Feasibility demonstrated in 150-patient cohort; OR time decreasing with experience (learning curve ~25 cases). <em>JMIG 2024.</em></li>
+        </ul>
+        <h3>Key Evidence Gaps</h3>
+        <ul>
+          <li>No RCT comparing robotic platforms head-to-head (da Vinci vs. Hugo™)</li>
+          <li>Limited long-term cost-effectiveness data beyond 2 years</li>
+          <li>Deep endometriosis excision outcomes: small series only (n<100)</li>
+        </ul>
+      </div>
+    `
+  },
+  'White space analysis': {
+    needsClarification: false,
+    steps: ['Mapped competitor coverage across 7 procedure groups', 'Identified uncovered clinical segments', 'Analyzed geographic penetration gaps'],
+    targetTab: 'competitive',
+    confirmText: 'White Space Analysis added to Competitive Intel',
+    cardHtml: `
+      <div class="content-card-header"><span class="content-card-title">Competitive White Space Analysis</span></div>
+      <table class="data-table" style="margin-bottom:16px;">
+        <thead><tr><th>Segment</th><th>Intuitive</th><th>Medtronic</th><th>J&J</th><th>CMR</th><th>Opportunity</th></tr></thead>
+        <tbody>
+          <tr><td>Benign Hysterectomy</td><td><span style="color:#16a34a;">●</span> Dominant</td><td><span style="color:#f59e0b;">●</span> Growing</td><td><span style="color:#d1d5db;">○</span> Pre-launch</td><td><span style="color:#d1d5db;">○</span> Exploring</td><td>Defend & differentiate</td></tr>
+          <tr><td>Fertility-Preserving (Myomectomy)</td><td><span style="color:#16a34a;">●</span> Strong</td><td><span style="color:#d1d5db;">○</span> Limited data</td><td><span style="color:#d1d5db;">○</span> None</td><td><span style="color:#d1d5db;">○</span> None</td><td><strong style="color:#2a7d6e;">High — Own the narrative</strong></td></tr>
+          <tr><td>Pelvic Floor (Sacrocolpopexy)</td><td><span style="color:#16a34a;">●</span> Strong</td><td><span style="color:#d1d5db;">○</span> None</td><td><span style="color:#d1d5db;">○</span> None</td><td><span style="color:#d1d5db;">○</span> None</td><td><strong style="color:#2a7d6e;">High — ASC expansion</strong></td></tr>
+          <tr><td>Deep Endometriosis</td><td><span style="color:#f59e0b;">●</span> Moderate</td><td><span style="color:#d1d5db;">○</span> None</td><td><span style="color:#d1d5db;">○</span> None</td><td><span style="color:#d1d5db;">○</span> None</td><td><strong style="color:#2a7d6e;">High — Uncontested</strong></td></tr>
+          <tr><td>Oncologic Staging</td><td><span style="color:#16a34a;">●</span> Strong</td><td><span style="color:#f59e0b;">●</span> Growing</td><td><span style="color:#d1d5db;">○</span> Pre-launch</td><td><span style="color:#d1d5db;">○</span> None</td><td>Defend share</td></tr>
+          <tr><td>Single-Port</td><td><span style="color:#16a34a;">●</span> SP launched</td><td><span style="color:#d1d5db;">○</span> None</td><td><span style="color:#f59e0b;">●</span> Developing</td><td><span style="color:#d1d5db;">○</span> None</td><td>First-mover advantage</td></tr>
+        </tbody>
+      </table>
+      <div class="prose"><p style="font-size:12px;color:#888;"><span style="color:#16a34a;">●</span> Established  <span style="color:#f59e0b;">●</span> Growing/Limited  <span style="color:#d1d5db;">○</span> No presence. Biggest white space: fertility-preserving surgery and deep endometriosis — minimal competitive pressure, strong clinical demand.</p></div>
+    `
+  },
+  'Build a target list': {
+    needsClarification: false,
+    steps: ['Scored 12,400 GYN surgeons by volume & influence', 'Weighted by publication count, trial involvement', 'Applied geographic and payer mix filters'],
+    targetTab: 'gtm',
+    confirmText: 'Target List added to Go-to-Market',
+    cardHtml: `
+      <div class="content-card-header"><span class="content-card-title">Priority Target List — Top 10 HCPs by Opportunity Score</span></div>
+      <table class="data-table" style="margin-bottom:16px;">
+        <thead><tr><th>#</th><th>HCP</th><th>Specialty</th><th>Site</th><th class="num">Vol.</th><th class="num">Pubs</th><th class="num">Opp. Score</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><a class="link" href="#">Dr. Lisa Nguyen</a></td><td>REI</td><td>Johns Hopkins</td><td class="num">287</td><td class="num">42</td><td class="num" style="color:#2a7d6e;font-weight:700;">98</td><td>KOL, high pub count, robotic myomectomy champion</td></tr>
+          <tr><td>2</td><td><a class="link" href="#">Dr. Emily Foster</a></td><td>Urogyn</td><td>Brigham</td><td class="num">248</td><td class="num">31</td><td class="num" style="color:#2a7d6e;font-weight:700;">94</td><td>Sacrocolpopexy leader, ASC pioneer</td></tr>
+          <tr><td>3</td><td><a class="link" href="#">Dr. Sarah Chen</a></td><td>GYN Onc</td><td>Mayo</td><td class="num">342</td><td class="num">28</td><td class="num" style="color:#2a7d6e;font-weight:700;">93</td><td>Highest volume, oncology staging expertise</td></tr>
+          <tr><td>4</td><td><a class="link" href="#">Dr. Amanda Brooks</a></td><td>GYN Surg</td><td>Mass General</td><td class="num">219</td><td class="num">22</td><td class="num" style="color:#2a7d6e;font-weight:700;">87</td><td>Hub hospital, training program influence</td></tr>
+          <tr><td>5</td><td><a class="link" href="#">Dr. Michael Rivera</a></td><td>MIS GYN</td><td>Cleveland</td><td class="num">318</td><td class="num">15</td><td class="num" style="color:#2a7d6e;font-weight:700;">85</td><td>High volume MIS, platform expansion candidate</td></tr>
+        </tbody>
+      </table>
+      <div class="prose"><p style="font-size:12px;color:#888;">Opportunity Score (0–100) weights: Procedure Volume (30%), Publication Impact (25%), Trial Involvement (20%), Referral Network (15%), Competitive Vulnerability (10%). Full list of 50 HCPs available for download.</p></div>
+    `
+  }
+};
+
+/* Default fallback for queries without a specific template */
+function getDefaultArtifact(query) {
+  return {
+    needsClarification: false,
+    steps: ['Analyzing your question', 'Querying relevant data sources', 'Synthesizing findings'],
+    targetTab: currentTab,
+    confirmText: 'Analysis added to ' + tabNames[currentTab],
+    cardHtml: `
+      <div class="content-card-header"><span class="content-card-title">Research Analysis: ${query}</span></div>
+      <div class="prose">
+        <p>Based on the available data across 7 procedure groups and 193 procedure codes in the Women's Health Gynecological space:</p>
+        <ul>
+          <li>The total addressable market is estimated at <strong>$4.2B</strong> with a 9.3% CAGR</li>
+          <li>Robotic procedures continue to displace open and standard laparoscopic approaches across all categories</li>
+          <li>The fastest-growing segment is robotic myomectomy at +14.6% CAGR, driven by younger patient demographics preferring fertility-preserving options</li>
+          <li>ASC migration is creating new economic opportunities, particularly for sacrocolpopexy and select benign hysterectomy cases</li>
+        </ul>
+        <p>Would you like me to dive deeper into any specific aspect of this analysis?</p>
+      </div>
+    `
+  };
+}
+
+/* ═══════════════════════════════════════════════
+   Main Send Flow
+   ═══════════════════════════════════════════════ */
+function handleTopicClick(title) {
+  document.getElementById('chatInput').value = title;
+  sendMessage();
+}
+
+function sendMessage() {
+  if (isProcessing) return;
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  isProcessing = true;
+  addUserBubble(text);
+
+  // Find matching template or use default
+  const template = artifactTemplates[text] || getDefaultArtifact(text);
+
+  if (template.needsClarification) {
+    // Show typing, then clarifying question
+    const dots = addTypingDots();
+    setTimeout(() => {
+      removeTypingDots();
+      addClarifyQuestion(template.clarifyQuestion, template.clarifyOptions, function(answer) {
+        // After clarification, run the artifact generation
+        runArtifactGeneration(template);
+      });
+      isProcessing = false;
+    }, 800);
+  } else {
+    runArtifactGeneration(template);
+  }
+}
+
+function runArtifactGeneration(template) {
+  isProcessing = true;
+  const dots = addTypingDots();
+
+  setTimeout(() => {
+    removeTypingDots();
+    const stepsRef = addStepsMessage(template.steps);
+
+    animateSteps(stepsRef, () => {
+      // Generate artifact
+      const artifactId = 'artifact-' + (++artifactCounter);
+
+      // Ensure we're on the right tab
+      const tabEl = document.querySelector(`[data-tab="${template.targetTab}"]`);
+      if (tabEl && currentTab !== template.targetTab) {
+        switchTab(tabEl);
+      }
+
+      // Insert the artifact card
+      insertArtifact(template.targetTab, template.cardHtml, artifactId);
+
+      // Scroll center panel to the new artifact
+      setTimeout(() => scrollToArtifact(artifactId), 200);
+
+      // Show confirmation in chat
+      addConfirmation(template.confirmText, artifactId);
+
+      // Show follow-up topics
+      setTimeout(() => {
+        addFollowupTopics();
+        isProcessing = false;
+      }, 300);
+    });
+  }, 500);
+}
+
+/* ═══════════════════════════════════════════════
+   Tab & Sub-tab Switching
+   ═══════════════════════════════════════════════ */
+function switchTab(el) {
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  currentTab = el.dataset.tab;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('tab-' + currentTab);
+  if (panel) panel.classList.add('active');
+  document.getElementById('zoomControls').style.display = currentTab === 'patient-pathway' ? 'flex' : 'none';
+  document.querySelector('.center-content').scrollTop = 0;
+
+  // Update topics if welcome state is visible
+  if (!conversationStarted) {
+    updateTopics();
+  }
+
+  if (currentTab === 'patient-pathway') setTimeout(drawConnections, 50);
+}
+
+function switchSubTab(el, panelId) {
+  const parent = el.closest('.tab-panel');
+  parent.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  parent.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('sub-' + panelId).classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════
+   Accordion, Node Click, Zoom
+   ═══════════════════════════════════════════════ */
+function toggleAccordion() {
+  document.getElementById('rfBody').classList.toggle('visible');
+  document.querySelector('.rf-chevron').classList.toggle('collapsed');
+}
+
+function clickNode(el) {
+  document.querySelectorAll('.pathway-node').forEach(n => n.classList.remove('clicked'));
+  el.classList.add('clicked');
+}
+
+let currentZoom = 1;
+const canvas = document.getElementById('pathwayCanvas');
+function zoomIn() { currentZoom = Math.min(currentZoom+0.1,1.5); canvas.style.transform=`scale(${currentZoom})`; canvas.style.transformOrigin='top center'; }
+function zoomOut() { currentZoom = Math.max(currentZoom-0.1,0.5); canvas.style.transform=`scale(${currentZoom})`; canvas.style.transformOrigin='top center'; }
+function zoomFit() { currentZoom=1; canvas.style.transform='scale(1)'; }
+
+/* ═══════════════════════════════════════════════
+   SVG Connections
+   ═══════════════════════════════════════════════ */
+const connections = [
+  {from:'symptom',to:'diagnostic'},{from:'diagnostic',to:'fibroids'},{from:'diagnostic',to:'prolapse'},
+  {from:'diagnostic',to:'endo'},{from:'diagnostic',to:'malignancy'},{from:'fibroids',to:'myomectomy'},
+  {from:'fibroids',to:'total-hyst'},{from:'fibroids',to:'supra-hyst'},{from:'prolapse',to:'sacro'},
+  {from:'endo',to:'excision'},{from:'malignancy',to:'radical-hyst'},{from:'malignancy',to:'ooph'},
+  {from:'myomectomy',to:'postop'},{from:'total-hyst',to:'postop'},{from:'supra-hyst',to:'postop'},
+  {from:'sacro',to:'postop'},{from:'excision',to:'postop'},{from:'radical-hyst',to:'postop'},
+  {from:'ooph',to:'postop'},{from:'postop',to:'followup'},{from:'followup',to:'longterm'}
+];
+function drawConnections() {
+  const svg = document.getElementById('pathwaySvg');
+  const cr = canvas.getBoundingClientRect();
+  svg.innerHTML = '';
+  connections.forEach(c => {
+    const f = document.querySelector(`[data-node="${c.from}"]`);
+    const t = document.querySelector(`[data-node="${c.to}"]`);
+    if (!f||!t) return;
+    const fr=f.getBoundingClientRect(), tr=t.getBoundingClientRect();
+    const x1=fr.left+fr.width/2-cr.left, y1=fr.bottom-cr.top;
+    const x2=tr.left+tr.width/2-cr.left, y2=tr.top-cr.top;
+    const my=(y1+y2)/2;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d', Math.abs(x1-x2)<2 ? `M${x1},${y1}L${x2},${y2}` : `M${x1},${y1}L${x1},${my}L${x2},${my}L${x2},${y2}`);
+    svg.appendChild(p);
+  });
+}
+setTimeout(drawConnections, 100);
+window.addEventListener('resize', drawConnections);
+
+/* ═══════════════════════════════════════════════
+   Selection Floating Toolbar
+   ═══════════════════════════════════════════════ */
+let selToolbar = null;
+let selectedText = '';
+
+function removeSelToolbar() {
+  if (selToolbar) { selToolbar.remove(); selToolbar = null; }
+}
+
+document.getElementById('centerContent').addEventListener('mouseup', function(e) {
+  // Small delay to let selection finalize
+  setTimeout(() => {
+    const sel = window.getSelection();
+    const text = sel.toString().trim();
+
+    removeSelToolbar();
+
+    if (text.length < 3 || text.length > 500) return;
+    // Only trigger inside center content, not in inputs
+    if (e.target.closest('.right-panel') || e.target.closest('input') || e.target.closest('select')) return;
+
+    selectedText = text;
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+
+    selToolbar = document.createElement('div');
+    selToolbar.className = 'sel-toolbar';
+    selToolbar.innerHTML = `
+      <button class="sel-btn" onclick="selAction('dig-deeper')" title="Ask the Research Assistant to expand on this">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        Dig deeper
+      </button>
+      <span class="sel-divider"></span>
+      <button class="sel-btn" onclick="selAction('challenge')" title="Verify this claim">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="6"/><line x1="7" y1="4" x2="7" y2="8"/><circle cx="7" cy="10.5" r="0.5" fill="currentColor"/></svg>
+        Challenge
+      </button>
+      <span class="sel-divider"></span>
+      <button class="sel-btn" onclick="selAction('bookmark')" title="Highlight for later">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 2h8v11l-4-2.5L3 13V2z"/></svg>
+        Bookmark
+      </button>
+    `;
+    document.body.appendChild(selToolbar);
+
+    const tbWidth = selToolbar.offsetWidth;
+    let left = rect.left + rect.width / 2 - tbWidth / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - tbWidth - 8));
+    let top = rect.top - selToolbar.offsetHeight - 10;
+    if (top < 4) top = rect.bottom + 10;
+
+    selToolbar.style.left = left + 'px';
+    selToolbar.style.top = top + 'px';
+  }, 10);
+});
+
+document.addEventListener('mousedown', function(e) {
+  if (selToolbar && !selToolbar.contains(e.target)) {
+    removeSelToolbar();
+  }
+});
+
+function selAction(action) {
+  const text = selectedText;
+  removeSelToolbar();
+
+  if (action === 'bookmark') {
+    // Wrap selection in a highlight span
+    const sel = window.getSelection();
+    if (sel.rangeCount > 0) {
+      const range = sel.getRangeAt(0);
+      const mark = document.createElement('mark');
+      mark.className = 'bookmarked-text';
+      mark.title = 'Bookmarked';
+      try { range.surroundContents(mark); } catch(e) { /* partial selection */ }
+      sel.removeAllRanges();
+    }
+    // Brief confirmation in chat
+    addUserBubble('Bookmark: "' + text.substring(0, 80) + (text.length > 80 ? '...' : '') + '"');
+    setTimeout(() => {
+      addAssistantMessage('<span style="font-size:12px;">🔖 Bookmarked. I\'ll keep this in mind for your research.</span>');
+    }, 300);
+    return;
+  }
+
+  // Build the prompt and send it
+  const truncated = text.length > 120 ? text.substring(0, 120) + '...' : text;
+  let prompt = '';
+  if (action === 'dig-deeper') {
+    prompt = 'Tell me more about: "' + truncated + '"';
+  } else if (action === 'challenge') {
+    prompt = 'Is this accurate? Verify: "' + truncated + '"';
+  }
+
+  window.getSelection().removeAllRanges();
+  document.getElementById('chatInput').value = prompt;
+  sendMessage();
+}
+
+/* ═══════════════════════════════════════════════
+   Card Action Menu
+   ═══════════════════════════════════════════════ */
+let openCardMenu = null;
+
+function initCardMenus() {
+  document.querySelectorAll('.content-card').forEach(card => {
+    if (card.querySelector('.card-menu-btn')) return; // already has one
+    const btn = document.createElement('button');
+    btn.className = 'card-menu-btn';
+    btn.innerHTML = '⋯';
+    btn.title = 'Actions';
+    btn.onclick = function(e) {
+      e.stopPropagation();
+      toggleCardMenu(card, btn);
+    };
+    // Place inline with existing chart-actions, or inside the header, to avoid overlap
+    const actions = card.querySelector('.chart-actions');
+    if (actions) {
+      actions.appendChild(btn);
+    } else {
+      const header = card.querySelector('.content-card-header');
+      if (header) {
+        // Wrap in a chart-actions container for consistent flex layout
+        const wrap = document.createElement('div');
+        wrap.className = 'chart-actions';
+        wrap.appendChild(btn);
+        header.appendChild(wrap);
+      } else {
+        // No header — add a small header row at top
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:6px;';
+        row.appendChild(btn);
+        card.insertBefore(row, card.firstChild);
+      }
+    }
+  });
+}
+
+function toggleCardMenu(card, btn) {
+  closeCardMenu();
+  const menu = document.createElement('div');
+  menu.className = 'card-menu';
+  menu.onclick = function(e) { e.stopPropagation(); };
+
+  const title = card.querySelector('.content-card-title');
+  const titleText = title ? title.textContent : 'this section';
+  const isBookmarked = card.classList.contains('card-bookmarked');
+
+  menu.innerHTML = `
+    <button class="card-menu-item" onclick="cardAction('expand','${esc(titleText)}',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M7 2v10"/></svg>
+      Expand this section
+      <span class="cm-badge">AI</span>
+    </button>
+    <button class="card-menu-item" onclick="cardAction('related','${esc(titleText)}',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="1" width="5" height="5" rx="1"/><rect x="8" y="8" width="5" height="5" rx="1"/><path d="M6 3.5h2.5V6"/><path d="M8 10.5H5.5V8"/></svg>
+      Add related data
+      <span class="cm-badge">AI</span>
+    </button>
+    <button class="card-menu-item" onclick="cardAction('regenerate','${esc(titleText)}',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 7a6 6 0 0110-3m2 0a6 6 0 01-10 3"/><polyline points="11,1 11,4 8,4"/><polyline points="3,13 3,10 6,10"/></svg>
+      Regenerate
+      <span class="cm-badge">AI</span>
+    </button>
+    <div class="card-menu-divider"></div>
+    <button class="card-menu-item" onclick="cardAction('bookmark','${esc(titleText)}',this)">
+      <svg fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 2h8v11l-4-2.5L3 13V2z"/></svg>
+      ${isBookmarked ? 'Remove bookmark' : 'Bookmark for review'}
+    </button>
+    <button class="card-menu-item danger" onclick="cardAction('remove','${esc(titleText)}',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="2,4 12,4"/><path d="M5 4V3a1 1 0 011-1h2a1 1 0 011 1v1"/><path d="M3 4l1 9a1 1 0 001 1h4a1 1 0 001-1l1-9"/></svg>
+      Remove from research
+    </button>
+  `;
+  card.appendChild(menu);
+  openCardMenu = { menu, card };
+
+  // Close on outside click
+  setTimeout(() => {
+    document.addEventListener('click', closeCardMenuOutside, { once: true });
+  }, 0);
+}
+
+function closeCardMenu() {
+  if (openCardMenu) {
+    openCardMenu.menu.remove();
+    openCardMenu = null;
+  }
+}
+
+function closeCardMenuOutside(e) {
+  if (openCardMenu && !openCardMenu.menu.contains(e.target)) {
+    closeCardMenu();
+  }
+}
+
+function esc(str) {
+  return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+function cardAction(action, title, btnEl) {
+  const card = btnEl.closest('.content-card');
+  closeCardMenu();
+
+  if (action === 'bookmark') {
+    const isBookmarked = card.classList.contains('card-bookmarked');
+    if (isBookmarked) {
+      card.classList.remove('card-bookmarked');
+      const flag = card.querySelector('.card-bookmark-flag');
+      if (flag) flag.remove();
+    } else {
+      card.classList.add('card-bookmarked');
+      const flag = document.createElement('div');
+      flag.className = 'card-bookmark-flag';
+      flag.innerHTML = '<svg width="12" height="12" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5"><path d="M2 1h8v10l-4-2.5L2 11V1z"/></svg> Bookmarked for review';
+      card.insertBefore(flag, card.firstChild);
+    }
+    return;
+  }
+
+  if (action === 'remove') {
+    card.classList.add('card-removing');
+    setTimeout(() => card.remove(), 350);
+    addUserBubble('Remove "' + title.substring(0, 60) + '"');
+    setTimeout(() => {
+      addAssistantMessage('<span style="font-size:12px;">Removed <strong>' + title + '</strong> from your research. You can regenerate it anytime.</span>');
+    }, 400);
+    return;
+  }
+
+  // AI actions: expand, related, regenerate
+  let prompt = '';
+  if (action === 'expand') {
+    prompt = 'Expand on: "' + title + '"';
+  } else if (action === 'related') {
+    prompt = 'Add related data for: "' + title + '"';
+  } else if (action === 'regenerate') {
+    prompt = 'Regenerate: "' + title + '"';
+  }
+  document.getElementById('chatInput').value = prompt;
+  sendMessage();
+}
+
+// Observe for new content cards and attach menus
+const cardObserver = new MutationObserver(() => initCardMenus());
+cardObserver.observe(document.getElementById('centerContent'), { childList: true, subtree: true });
+
+/* ═══════════════════════════════════════════════
+   Init
+   ═══════════════════════════════════════════════ */
+updateTopics();
+initCardMenus();
+</script>
+</body>
+</html>

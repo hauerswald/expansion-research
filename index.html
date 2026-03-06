@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcuityAI: Scout</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 40px 48px 60px; }
+
+/* ── Top Bar with Toggle ─────────────────── */
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px;
+}
+h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+
+.mode-toggle {
+  display: flex; align-items: center;
+  background: #f2f3f5; border-radius: 8px; padding: 3px;
+}
+.mode-btn {
+  padding: 7px 20px; border: none; border-radius: 6px;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.18s ease;
+  background: transparent; color: #888;
+}
+.mode-btn.active {
+  background: #fff; color: #1a1a2e;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ── New Project Card ─────────────────────── */
+.new-project-card {
+  background: #f8faf9;
+  border: 1px solid #e0ebe6;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 36px;
+}
+.new-project-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.new-project-header svg { color: #2a7d6e; flex-shrink: 0; }
+.new-project-header span { font-size: 15px; font-weight: 700; }
+.new-project-subtitle {
+  font-size: 13px; color: #888; padding-left: 30px; margin-bottom: 14px;
+}
+
+.intent-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.intent-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: 20px; border: 1px solid #d1d5db;
+  background: #fff; font-size: 13px; font-weight: 500; color: #1a1a2e;
+  cursor: pointer; transition: all 0.15s ease; user-select: none;
+}
+.intent-chip:hover { border-color: #2a7d6e; }
+.intent-chip.selected { background: #2a7d6e; color: #fff; border-color: #2a7d6e; }
+.intent-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Follow-up panels */
+.followup-panel {
+  display: none; margin-top: 16px; padding-top: 16px;
+  animation: fadeSlideIn 0.25s ease;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.followup-panel.visible { display: block; }
+.followup-label { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 10px; }
+.followup-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.followup-opt {
+  padding: 10px 16px; border-radius: 8px; border: 1px solid #d1d5db;
+  background: #fff; font-size: 13px; color: #1a1a2e; cursor: pointer;
+  transition: all 0.15s ease; user-select: none;
+}
+.followup-opt:hover { border-color: #2a7d6e; }
+.followup-opt.selected { border-color: #2a7d6e; background: #f0faf5; }
+.followup-opt .opt-title { font-weight: 600; }
+.followup-opt .opt-desc { font-size: 12px; color: #777; margin-top: 2px; }
+
+.start-btn-wrap { margin-top: 16px; display: none; animation: fadeSlideIn 0.25s ease; }
+.start-btn-wrap.visible { display: block; }
+.start-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 22px; border: none; border-radius: 6px;
+  background: #2a7d6e; color: #fff; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s ease;
+}
+.start-btn:hover { background: #236b5f; }
+
+.freeform-wrap {
+  margin-top: 18px; max-width: 640px;
+  display: flex; align-items: center; gap: 0;
+  border: 1px solid #d1d5db; border-radius: 8px;
+  background: #fff; overflow: hidden;
+}
+.freeform-wrap input {
+  flex: 1; border: none; outline: none; padding: 10px 14px;
+  font-size: 13px; font-family: inherit; color: #1a1a2e;
+}
+.freeform-wrap input::placeholder { color: #999; }
+.freeform-send {
+  width: 36px; height: 36px; border: none; border-radius: 6px;
+  background: #2a7d6e; color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  margin: 2px; transition: background 0.15s ease; flex-shrink: 0;
+}
+.freeform-send:disabled { opacity: 0.4; cursor: default; }
+.freeform-send:not(:disabled):hover { background: #236b5f; }
+
+/* ── Recent Projects Grid ─────────────────── */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-label { font-size: 14px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.03em; }
+.section-link { font-size: 13px; color: #2a7d6e; text-decoration: none; font-weight: 500; cursor: pointer; }
+.section-link:hover { text-decoration: underline; }
+
+.project-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 44px; }
+
+.project-card {
+  border: 1px solid #e2e5ea; border-radius: 10px; background: #fff;
+  cursor: pointer; transition: all 0.15s ease; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.project-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-color: #c8cdd3; }
+
+.card-pathway-preview {
+  height: 110px; background: #f8f9fb; position: relative; overflow: hidden;
+  border-bottom: 1px solid #f0f1f3;
+}
+.card-pathway-preview .mini-node {
+  position: absolute; font-size: 7px; padding: 2px 5px; border-radius: 4px;
+  white-space: nowrap; font-weight: 500; line-height: 1.2;
+}
+.card-pathway-preview .mini-node.diag { background: #e6f5ec; border: 1px solid #a3d4b6; color: #2d7a54; }
+.card-pathway-preview .mini-node.proc { background: #fef0e5; border: 1px solid #e8c4a0; color: #c06a2b; }
+.card-pathway-preview .mini-node.treat { background: #eef7f4; border: 1px solid #b3d9c8; color: #2d7a54; }
+.card-pathway-preview .mini-line {
+  position: absolute; width: 1px; background: #ccc;
+}
+.card-pathway-preview .pathway-placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: #999;
+}
+
+.card-body { padding: 12px 14px 8px; flex: 1; }
+.card-title { font-size: 13px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-meta { font-size: 11px; color: #999; margin-top: 4px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.card-tag { font-size: 10px; background: #f0f1f3; color: #777; padding: 2px 7px; border-radius: 4px; }
+
+.card-footer {
+  padding: 8px 14px; display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid #f0f1f3;
+}
+.card-status { font-size: 11px; color: #999; }
+.card-quickview {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; color: #2a7d6e; font-weight: 500;
+  border: none; background: none; cursor: pointer; padding: 2px 6px; border-radius: 4px;
+  transition: background 0.12s ease;
+}
+.card-quickview:hover { background: #e6f5ec; }
+
+/* ── Quick View Overlay ───────────────────── */
+.overlay-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  animation: overlayFadeIn 0.2s ease;
+}
+.overlay-backdrop.visible { display: flex; }
+@keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panelSlideIn { from { opacity:0; transform: translateY(20px) scale(0.97); } to { opacity:1; transform: translateY(0) scale(1); } }
+
+.overlay-panel {
+  width: 900px; max-height: 85vh; background: #fff; border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden;
+  display: flex; flex-direction: column; animation: panelSlideIn 0.25s ease;
+}
+.overlay-header {
+  padding: 18px 24px; border-bottom: 1px solid #e2e5ea;
+  display: flex; align-items: center; gap: 12px;
+}
+.overlay-header .ov-title { font-size: 16px; font-weight: 700; flex: 1; }
+.overlay-header .ov-subtitle { font-size: 12px; color: #888; margin-top: 2px; }
+.overlay-header .ov-open-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 16px; border: none; border-radius: 6px;
+  background: #2a7d6e; color: #fff; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s ease;
+}
+.overlay-header .ov-open-btn:hover { background: #236b5f; }
+.overlay-header .ov-close {
+  width: 32px; height: 32px; border: none; background: none;
+  cursor: pointer; font-size: 18px; color: #888; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s ease;
+}
+.overlay-header .ov-close:hover { background: #f0f1f3; }
+
+.overlay-body { display: flex; flex: 1; overflow: auto; }
+.overlay-main { flex: 1; background: #f8f9fb; padding: 24px; overflow-y: auto; }
+.overlay-sidebar { width: 260px; background: #fff; border-left: 1px solid #e2e5ea; padding: 20px; overflow-y: auto; }
+
+.ov-section-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+
+.ov-pathway { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.ov-tier { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 4px; }
+.ov-node {
+  font-size: 10px; padding: 5px 10px; border-radius: 5px; font-weight: 500;
+  white-space: nowrap;
+}
+.ov-node.diag { background: #e6f5ec; border: 1px solid #a3d4b6; color: #2d7a54; }
+.ov-node.proc { background: #fef0e5; border: 1px solid #e8c4a0; color: #c06a2b; }
+.ov-node.treat { background: #eef7f4; border: 1px solid #b3d9c8; color: #2d7a54; }
+.ov-connector { font-size: 14px; color: #bbb; text-align: center; line-height: 1; margin: 2px 0; }
+
+.ov-stat { margin-bottom: 16px; }
+.ov-stat-label { font-size: 11px; color: #888; margin-bottom: 2px; }
+.ov-stat-value { font-size: 14px; font-weight: 700; }
+.ov-progress-item { font-size: 12px; color: #555; padding: 3px 0; display: flex; align-items: center; gap: 6px; }
+.ov-progress-dot { width: 6px; height: 6px; border-radius: 50%; background: #2a7d6e; flex-shrink: 0; }
+.ov-chip { display: inline-block; font-size: 10px; background: #f0f1f3; color: #777; padding: 3px 8px; border-radius: 4px; margin: 2px; }
+
+/* ── All Projects List ─────────────────────── */
+.table-section { margin-top: 8px; }
+.table-header-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+
+.project-list { display: flex; flex-direction: column; gap: 0; }
+
+.project-row {
+  display: grid;
+  grid-template-columns: 1fr 90px 120px 110px 20px;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-bottom: 1px solid #f0f1f3;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  user-select: none;
+}
+.project-row:hover { background: #f8f9fb; }
+.project-row.expanded { background: #f8faf9; border-bottom-color: transparent; }
+
+.project-row .row-name {
+  font-size: 13px; font-weight: 500; color: #2a7d6e;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.project-row .row-status {
+  font-size: 12px; color: #777;
+}
+.project-row .row-owner {
+  font-size: 12px; color: #777;
+}
+.project-row .row-date {
+  font-size: 12px; color: #999;
+}
+.project-row .row-chevron {
+  transition: transform 0.2s ease; color: #bbb;
+  display: flex; align-items: center; justify-content: center;
+}
+.project-row.expanded .row-chevron { transform: rotate(90deg); color: #2a7d6e; }
+
+.row-list-header {
+  display: grid;
+  grid-template-columns: 1fr 90px 120px 110px 20px;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 2px solid #e2e5ea;
+}
+.row-list-header span {
+  font-size: 11px; font-weight: 600; color: #888;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.row-list-header .sortable { cursor: pointer; user-select: none; }
+.row-list-header .sortable:hover { color: #555; }
+
+/* Expandable detail panel */
+.row-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+  opacity: 0;
+  background: #f8faf9;
+  border-bottom: 1px solid #e0ebe6;
+}
+.row-detail.open {
+  max-height: 200px;
+  opacity: 1;
+}
+.row-detail-inner {
+  padding: 12px 16px 14px 12px;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+.detail-group { display: flex; flex-direction: column; gap: 4px; }
+.detail-group-label { font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.04em; }
+.detail-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+.detail-tag { font-size: 11px; background: #fff; border: 1px solid #e2e5ea; color: #555; padding: 3px 9px; border-radius: 4px; }
+.detail-empty { font-size: 12px; color: #ccc; margin-top: 2px; }
+
+.detail-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.detail-open-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 14px; border: 1px solid #2a7d6e; border-radius: 6px;
+  background: #fff; font-size: 12px; font-weight: 500; color: #2a7d6e;
+  cursor: pointer; transition: all 0.12s ease;
+}
+.detail-open-btn:hover { background: #f0faf5; }
+.delete-btn {
+  border: none; background: none; cursor: pointer; color: #bbb; padding: 6px;
+  border-radius: 4px; transition: all 0.12s ease; display: flex; align-items: center; justify-content: center;
+}
+.delete-btn:hover { color: #e74c3c; background: #fef0f0; }
+
+/* Show more button */
+.show-more-row {
+  padding: 12px 0;
+  text-align: center;
+}
+.show-more-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 20px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #fff; font-size: 13px; color: #555; cursor: pointer;
+  transition: all 0.12s ease; font-family: inherit;
+}
+.show-more-btn:hover { border-color: #2a7d6e; color: #2a7d6e; background: #f8faf9; }
+.show-more-btn svg { transition: transform 0.2s ease; }
+.show-more-btn.expanded svg { transform: rotate(180deg); }
+
+.project-row.fade-out { opacity: 0; transform: translateX(20px); transition: opacity 0.3s ease, transform 0.3s ease; }
+
+/* Search bar */
+.search-bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #fff; width: 220px; transition: border-color 0.12s ease;
+}
+.search-bar:focus-within { border-color: #2a7d6e; }
+.search-bar input {
+  border: none; outline: none; font-family: inherit;
+  font-size: 12px; color: #1a1a2e; width: 100%; background: transparent;
+}
+.search-bar input::placeholder { color: #999; }
+
+/* Filter button & bar */
+.filter-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #fff; font-size: 12px; font-weight: 500; color: #555;
+  cursor: pointer; transition: all 0.12s ease; font-family: inherit;
+}
+.filter-btn:hover { border-color: #2a7d6e; color: #2a7d6e; }
+.filter-btn.active { border-color: #2a7d6e; color: #2a7d6e; background: #f0faf5; }
+
+.filter-bar {
+  display: none; gap: 10px; align-items: center;
+  padding: 10px 0 12px; flex-wrap: wrap;
+  animation: fadeSlideIn 0.2s ease;
+}
+.filter-bar.visible { display: flex; }
+
+.filter-select {
+  font-family: inherit; font-size: 12px; padding: 6px 28px 6px 10px;
+  border: 1px solid #d1d5db; border-radius: 6px; background: #fff;
+  color: #1a1a2e; appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+
+.filter-clear {
+  font-family: inherit; font-size: 12px; color: #999;
+  border: none; background: none; cursor: pointer;
+  padding: 4px 8px; border-radius: 4px;
+  transition: all 0.12s ease; display: none;
+}
+.filter-clear:hover { color: #e74c3c; }
+.filter-clear.visible { display: inline-block; }
+
+/* ── Sell Mode Landing ───────────────────── */
+.sell-landing { display: none; }
+.sell-landing.visible { display: block; }
+.scout-landing.hidden { display: none; }
+
+.sell-hero {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 80px 20px 40px; text-align: center;
+}
+.sell-sparkle {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.sell-sparkle svg { flex-shrink: 0; }
+.sell-hero h2 {
+  font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: #1a1a2e;
+}
+
+.sell-input-card {
+  max-width: 620px; width: 100%; margin: 0 auto 32px;
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 14px;
+  padding: 20px 20px 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.sell-search-row {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+}
+.sell-search-row svg { flex-shrink: 0; color: #bbb; }
+.sell-search-row input {
+  flex: 1; border: none; outline: none; font-size: 15px; font-family: inherit;
+  color: #1a1a2e;
+}
+.sell-search-row input::placeholder { color: #aaa; }
+
+.sell-filters-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sell-filter-chips { display: flex; gap: 8px; }
+.sell-filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border: 1px solid #e2e5ea; border-radius: 20px;
+  background: #fff; font-size: 13px; font-weight: 500; color: #555;
+  cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+}
+.sell-filter-chip:hover { border-color: #aaa; }
+.sell-filter-chip svg { width: 16px; height: 16px; flex-shrink: 0; color: #888; }
+.sell-filter-chip .chip-arrow { font-size: 10px; color: #aaa; margin-left: 2px; }
+
+.sell-action-btns { display: flex; align-items: center; gap: 8px; }
+.sell-mic-btn, .sell-send-btn {
+  width: 34px; height: 34px; border: none; border-radius: 50%;
+  background: transparent; color: #bbb; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s ease;
+}
+.sell-mic-btn:hover { color: #555; }
+.sell-send-btn { background: #f2f3f5; color: #999; }
+.sell-send-btn:hover { background: #e2e5ea; color: #555; }
+
+.sell-quick-actions {
+  display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+  max-width: 620px; margin: 0 auto;
+}
+.sell-quick-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border: 1px solid #e2e5ea; border-radius: 24px;
+  background: #fff; font-size: 14px; font-weight: 500; color: #1a1a2e;
+  cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+}
+.sell-quick-btn:hover { border-color: #aaa; background: #fafafa; }
+.sell-quick-btn .sq-icon { font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <h1>AcuityAI: <span id="modeName">Scout</span></h1>
+    <div class="mode-toggle">
+      <button class="mode-btn" onclick="switchMode('sell')">Sell</button>
+      <button class="mode-btn active" onclick="switchMode('scout')">Scout</button>
+    </div>
+  </div>
+
+  <!-- ═══ Scout Mode Content ═══ -->
+  <div class="scout-landing" id="scoutLanding">
+
+  <!-- New Project Card -->
+  <div class="new-project-card">
+    <div class="new-project-header">
+      <svg width="18" height="18" fill="none" stroke="#2a7d6e" stroke-width="2" stroke-linecap="round"><line x1="9" y1="3" x2="9" y2="15"/><line x1="3" y1="9" x2="15" y2="9"/></svg>
+      <span>New Project</span>
+    </div>
+    <div class="new-project-subtitle">What are you researching?</div>
+
+    <div class="intent-chips">
+      <div class="intent-chip" data-intent="product" onclick="selectIntent(this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="10" x2="9" y2="10"/></svg>
+        Evaluating a new product idea
+      </div>
+      <div class="intent-chip" data-intent="market" onclick="selectIntent(this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4"/><line x1="10" y1="10" x2="14" y2="14"/></svg>
+        Exploring new market opportunities
+      </div>
+      <div class="intent-chip" data-intent="expand" onclick="selectIntent(this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="7,3 13,3 13,9"/></svg>
+        Expanding an existing device's market
+      </div>
+    </div>
+
+    <!-- Follow-up panels -->
+    <div class="followup-panel" id="followup-product">
+      <div class="followup-label">What therapeutic area are you targeting?</div>
+      <div class="followup-options">
+        <div class="followup-opt" onclick="selectFollowup(this)">Orthopedics</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">Cardiovascular</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">Neurology / Spine</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">General Surgery</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">Women's Health</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">Oncology</div>
+      </div>
+    </div>
+
+    <div class="followup-panel" id="followup-market">
+      <div class="followup-label">How do you want to explore?</div>
+      <div class="followup-options">
+        <div class="followup-opt" onclick="selectFollowup(this)">
+          <div class="opt-title">High-growth procedures</div>
+          <div class="opt-desc">Fastest growing by volume</div>
+        </div>
+        <div class="followup-opt" onclick="selectFollowup(this)">
+          <div class="opt-title">Underserved markets</div>
+          <div class="opt-desc">Low device penetration</div>
+        </div>
+        <div class="followup-opt" onclick="selectFollowup(this)">
+          <div class="opt-title">Adjacent to our portfolio</div>
+          <div class="opt-desc">Related clinical areas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="followup-panel" id="followup-expand">
+      <div class="followup-label">Which product or procedure area?</div>
+      <div class="followup-options">
+        <div class="followup-opt" onclick="selectFollowup(this)">Hip Replacement Systems</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">Knee Arthroplasty</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">Spinal Fusion Devices</div>
+        <div class="followup-opt" onclick="selectFollowup(this)">Robotic Surgery Platforms</div>
+      </div>
+    </div>
+
+    <div class="start-btn-wrap" id="startBtnWrap">
+      <button class="start-btn" onclick="location.href='prototype.html'">
+        Start Research Project
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8,3 12,7 8,11"/></svg>
+      </button>
+    </div>
+
+    <div class="freeform-wrap">
+      <input type="text" id="freeformInput" placeholder="Or describe what you're researching..." oninput="toggleSend()">
+      <button class="freeform-send" id="freeformSend" disabled onclick="location.href='prototype.html'">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="14" y1="2" x2="7" y2="9"/><polygon points="14,2 9,15 7,9 1,7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Recent Projects -->
+  <div class="section-header">
+    <span class="section-label">Recent</span>
+  </div>
+
+  <div class="project-grid" id="projectGrid"></div>
+
+  <!-- All Projects List -->
+  <div class="table-section" id="allProjects">
+    <div class="table-header-row">
+      <span class="section-label">Other Projects · <span id="projectCount">8</span></span>
+      <div class="search-bar">
+        <svg width="14" height="14" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="6" r="4"/><line x1="9" y1="9" x2="13" y2="13"/></svg>
+        <input type="text" id="projectSearch" placeholder="Search projects..." oninput="applyFilters()">
+      </div>
+      <button class="filter-btn" id="filterToggle" onclick="toggleFilters()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 2h12M3 7h8M5 12h4"/></svg>
+        Filter
+      </button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <select class="filter-select" id="filterProc" onchange="applyFilters()">
+        <option value="">Procedure Group</option>
+        <option>Arthroplasty</option>
+        <option>Spinal Surgery</option>
+        <option>Cardiac Surgery</option>
+        <option>Hernia Repair</option>
+        <option>Neurosurgery</option>
+        <option>Vascular</option>
+        <option>Bariatric</option>
+        <option>Gynecological</option>
+      </select>
+      <select class="filter-select" id="filterStatus" onchange="applyFilters()">
+        <option value="">Status</option>
+        <option>Draft</option>
+        <option>In Review</option>
+        <option>Published</option>
+      </select>
+      <select class="filter-select" id="filterOwner" onchange="applyFilters()">
+        <option value="">Owner</option>
+        <option>Helena R.</option>
+        <option>James T.</option>
+        <option>Sarah K.</option>
+        <option>David L.</option>
+        <option>Maria C.</option>
+      </select>
+      <button class="filter-clear" id="filterClear" onclick="clearFilters()">Clear</button>
+    </div>
+
+    <div class="row-list-header">
+      <span>Project Name</span>
+      <span>Status</span>
+      <span>Owner</span>
+      <span class="sortable" onclick="sortByDate()">Date <span id="sortArrow">↓</span></span>
+      <span></span>
+    </div>
+    <div class="project-list" id="projectList"></div>
+    <div class="show-more-row">
+      <button class="show-more-btn" id="showMoreBtn" onclick="toggleShowAll()">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2,4 6,8 10,4"/></svg>
+        <span id="showMoreLabel">Show all 8 projects</span>
+      </button>
+    </div>
+  </div>
+  </div><!-- /scout-landing -->
+
+  <!-- ═══ Sell Mode Content ═══ -->
+  <div class="sell-landing" id="sellLanding">
+    <div class="sell-hero">
+      <div class="sell-sparkle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="#6C5CE7"/>
+        </svg>
+        <h2>What can I help with?</h2>
+      </div>
+    </div>
+
+    <div class="sell-input-card">
+      <div class="sell-search-row">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><line x1="12.5" y1="12.5" x2="16" y2="16"/></svg>
+        <input type="text" placeholder="Select an HCP below or type @ to reference them">
+      </div>
+      <div class="sell-filters-row">
+        <div class="sell-filter-chips">
+          <button class="sell-filter-chip">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="5" r="3"/><path d="M2.5 14c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg>
+            HCP <span class="chip-arrow">▾</span>
+          </button>
+          <button class="sell-filter-chip">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="2" y="5" width="12" height="9" rx="1"/><path d="M5 5V3a3 3 0 016 0v2"/><rect x="6" y="8" width="4" height="3" rx="0.5"/></svg>
+            Sites of Care <span class="chip-arrow">▾</span>
+          </button>
+        </div>
+        <div class="sell-action-btns">
+          <button class="sell-mic-btn" title="Voice input">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="1" width="6" height="10" rx="3"/><path d="M3 9a6 6 0 0012 0"/><line x1="9" y1="15" x2="9" y2="18"/></svg>
+          </button>
+          <button class="sell-send-btn" title="Send">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="12" x2="8" y2="4"/><polyline points="4,7 8,3 12,7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sell-quick-actions">
+      <button class="sell-quick-btn"><span class="sq-icon">👩‍⚕️</span> HCP Insights</button>
+      <button class="sell-quick-btn"><span class="sq-icon">✉️</span> Draft HCP Email</button>
+      <button class="sell-quick-btn"><span class="sq-icon">📋</span> Generate call plan</button>
+    </div>
+  </div><!-- /sell-landing -->
+</div><!-- /page -->
+
+<!-- Quick View Overlay -->
+<div class="overlay-backdrop" id="overlayBackdrop" onclick="closeQuickView(event)">
+  <div class="overlay-panel" onclick="event.stopPropagation()">
+    <div class="overlay-header">
+      <div style="flex:1">
+        <div class="ov-title" id="ovTitle"></div>
+        <div class="ov-subtitle" id="ovSubtitle"></div>
+      </div>
+      <button class="ov-open-btn" id="ovOpenBtn">Open project</button>
+      <button class="ov-close" onclick="closeQuickView()">&times;</button>
+    </div>
+    <div class="overlay-body">
+      <div class="overlay-main" id="ovPathway"></div>
+      <div class="overlay-sidebar" id="ovSidebar"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Project Data ─────────────────────────── */
+const projectData = [
+  {
+    name: "Women's Health Gynecological Procedures",
+    date: "Mar 5", owner: "Helena R.",
+    status: "Draft",
+    tags: ["Gynecological", "Robotic Surgery"],
+    link: "prototype.html",
+    pathway: [
+      { tier: 0, nodes: [{text:"Gyn Symptoms", type:"diag"}] },
+      { tier: 1, nodes: [{text:"Diagnostics", type:"proc"}] },
+      { tier: 2, nodes: [{text:"Fibroids", type:"diag"},{text:"Prolapse", type:"diag"},{text:"Endo", type:"diag"}] },
+      { tier: 3, nodes: [{text:"Myomectomy", type:"proc"},{text:"Hysterectomy", type:"proc"},{text:"Sacropexy", type:"proc"},{text:"Excision", type:"proc"}] },
+      { tier: 4, nodes: [{text:"Post-Op Recovery", type:"treat"}] }
+    ],
+    summary: {
+      stats: [{label:"Procedures tracked", value:"7"},{label:"Diagnosis codes", value:"78"},{label:"Procedure codes", value:"193"}],
+      progress: ["Patient pathway defined","Clinical context research","Procedure economics"],
+      procGroups: ["Myomectomy","Hysterectomy","Sacrocolpopexy","Excision"]
+    }
+  },
+  {
+    name: "Thoracic Aortic Aneurysm Market",
+    date: "Mar 4", owner: "James T.",
+    status: "In Review",
+    tags: ["Vascular", "Endovascular"],
+    link: null,
+    pathway: [
+      { tier: 0, nodes: [{text:"Aortic Aneurysm", type:"diag"}] },
+      { tier: 1, nodes: [{text:"CT Angiography", type:"proc"}] },
+      { tier: 2, nodes: [{text:"Descending", type:"diag"},{text:"Ascending", type:"diag"}] },
+      { tier: 3, nodes: [{text:"TEVAR", type:"proc"},{text:"Endovasc.", type:"proc"},{text:"Open Repair", type:"proc"}] }
+    ],
+    summary: {
+      stats: [{label:"Procedures tracked", value:"3"},{label:"Diagnosis codes", value:"12"},{label:"Procedure codes", value:"45"}],
+      progress: ["Patient pathway defined","Market sizing"],
+      procGroups: ["TEVAR","Endovascular Repair","Open Repair"]
+    }
+  },
+  {
+    name: "Therapeutic Area Market Opportunities",
+    date: "Mar 4", owner: "Sarah K.",
+    status: "Draft",
+    tags: ["Market Research"],
+    link: null,
+    pathway: null,
+    summary: {
+      stats: [{label:"Procedures tracked", value:"0"},{label:"Diagnosis codes", value:"0"},{label:"Procedure codes", value:"0"}],
+      progress: ["Project created"],
+      procGroups: []
+    }
+  },
+  {
+    name: "Shoulder Surgery Market Evolution",
+    date: "Mar 2", owner: "David L.",
+    status: "Draft",
+    tags: ["Orthopedic", "Arthroscopy"],
+    link: null,
+    pathway: [
+      { tier: 0, nodes: [{text:"Shoulder Pain", type:"diag"}] },
+      { tier: 1, nodes: [{text:"MRI", type:"proc"}] },
+      { tier: 2, nodes: [{text:"Rotator Cuff", type:"diag"},{text:"Labral Tear", type:"diag"}] },
+      { tier: 3, nodes: [{text:"Arthroscopy", type:"proc"},{text:"Repair", type:"proc"},{text:"Replacement", type:"proc"}] },
+      { tier: 4, nodes: [{text:"Rehab", type:"treat"}] }
+    ],
+    summary: {
+      stats: [{label:"Procedures tracked", value:"3"},{label:"Diagnosis codes", value:"18"},{label:"Procedure codes", value:"56"}],
+      progress: ["Patient pathway defined","Standard of care"],
+      procGroups: ["Arthroscopy","Rotator Cuff Repair","Replacement"]
+    }
+  },
+  {
+    name: "Ankle Fusion Market Opportunities",
+    date: "Mar 2", owner: "Maria C.",
+    status: "Published",
+    tags: ["Orthopedic", "Fusion"],
+    link: null,
+    pathway: [
+      { tier: 0, nodes: [{text:"Ankle Arthritis", type:"diag"}] },
+      { tier: 1, nodes: [{text:"X-ray", type:"proc"}] },
+      { tier: 2, nodes: [{text:"End-stage OA", type:"diag"},{text:"Post-trauma", type:"diag"}] },
+      { tier: 3, nodes: [{text:"Tibiotalar Fus.", type:"proc"},{text:"Arthroplasty", type:"proc"},{text:"Arthrodesis", type:"proc"}] },
+      { tier: 4, nodes: [{text:"Weight-bearing", type:"treat"}] }
+    ],
+    summary: {
+      stats: [{label:"Procedures tracked", value:"3"},{label:"Diagnosis codes", value:"10"},{label:"Procedure codes", value:"34"}],
+      progress: ["Patient pathway defined","Competitive landscape","Reimbursement analysis"],
+      procGroups: ["Tibiotalar Fusion","Arthroplasty","Arthrodesis"]
+    }
+  }
+];
+
+/* ── Table Data ───────────────────────────── */
+const tableData = [
+  { name: "Robotic-Assisted Knee Replacement", status: "Draft", procs: ["Total Knee Arthroplasty"], diags: ["Degenerative Joint Disease"], owner: "Helena R.", date: "2026-02-28", link: null },
+  { name: "Spinal Stenosis Decompression Trends", status: "In Review", procs: ["Laminectomy","Foraminotomy"], diags: ["Spinal Stenosis"], owner: "James T.", date: "2026-02-25", link: null },
+  { name: "Cardiac Valve Replacement Pipeline", status: "Draft", procs: ["TAVR","Surgical AVR"], diags: ["Aortic Stenosis"], owner: "Sarah K.", date: "2026-02-22", link: null },
+  { name: "Minimally Invasive Hernia Repair", status: "Published", procs: ["Laparoscopic Hernia Repair"], diags: ["Inguinal Hernia"], owner: "David L.", date: "2026-02-20", link: null },
+  { name: "Craniotomy & Brain Tumor Resection", status: "Draft", procs: ["Craniotomy"], diags: ["Brain Neoplasm"], owner: "Maria C.", date: "2026-02-18", link: null },
+  { name: "Peripheral Vascular Stenting", status: "Draft", procs: ["PTA","Stenting"], diags: ["PAD"], owner: "Helena R.", date: "2026-02-15", link: null },
+  { name: "Bariatric Surgery Market Sizing", status: "In Review", procs: ["Sleeve Gastrectomy","Gastric Bypass"], diags: ["Morbid Obesity"], owner: "James T.", date: "2026-02-12", link: null },
+  { name: "AUB to Polypectomy Pathway", status: "Draft", procs: ["Hysteroscopic Polypectomy"], diags: ["Abnormal Uterine Bleeding"], owner: "Sarah K.", date: "2026-02-10", link: null }
+];
+
+let sortAsc = false;
+
+/* ── Render Recent Project Cards ──────────── */
+function renderCards() {
+  const grid = document.getElementById('projectGrid');
+  grid.innerHTML = '';
+  projectData.forEach((proj, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card';
+    card.onclick = () => { if (proj.link) location.href = proj.link; };
+
+    // Mini pathway preview
+    let previewHTML = '<div class="card-pathway-preview">';
+    if (!proj.pathway) {
+      previewHTML += '<div class="pathway-placeholder">Pathway not started</div>';
+    } else {
+      const tierCount = proj.pathway.length;
+      const tierH = 110 / (tierCount + 1);
+      proj.pathway.forEach(tier => {
+        const y = tierH * (tier.tier + 0.5);
+        const nodeW = 100 / (tier.nodes.length + 1);
+        tier.nodes.forEach((node, ni) => {
+          const x = nodeW * (ni + 1);
+          previewHTML += `<span class="mini-node ${node.type}" style="top:${y}px;left:${x}%;">${node.text}</span>`;
+        });
+        if (tier.tier < tierCount - 1) {
+          previewHTML += `<span class="mini-line" style="left:50%;top:${y + 12}px;height:${tierH - 14}px;"></span>`;
+        }
+      });
+    }
+    previewHTML += '</div>';
+
+    const tagsHTML = proj.tags.map(t => `<span class="card-tag">${t}</span>`).join('');
+
+    card.innerHTML = `
+      ${previewHTML}
+      <div class="card-body">
+        <div class="card-title">${proj.name}</div>
+        <div class="card-meta">${proj.date} · ${proj.owner}</div>
+        <div class="card-tags">${tagsHTML}</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status">${proj.status}</span>
+        <button class="card-quickview" onclick="event.stopPropagation(); openQuickView(${i})">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="3"/><path d="M1 6.5S3.5 2 6.5 2s5.5 4.5 5.5 4.5-2.5 4.5-5.5 4.5S1 6.5 1 6.5z"/></svg>
+          Quick view
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ── Render Project List ──────────────────── */
+const INITIAL_VISIBLE = 5;
+let showAll = false;
+
+function renderList() {
+  const list = document.getElementById('projectList');
+  list.innerHTML = '';
+  const visibleData = showAll ? tableData : tableData.slice(0, INITIAL_VISIBLE);
+
+  visibleData.forEach((row, i) => {
+    // Row
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'project-row';
+    rowDiv.id = 'row-' + i;
+    rowDiv.onclick = () => toggleRow(i);
+
+    const dateFormatted = new Date(row.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+    rowDiv.innerHTML = `
+      <span class="row-name">${row.name}</span>
+      <span class="row-status">${row.status}</span>
+      <span class="row-owner">${row.owner}</span>
+      <span class="row-date">${dateFormatted}</span>
+      <span class="row-chevron"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="4,2 8,6 4,10"/></svg></span>
+    `;
+    list.appendChild(rowDiv);
+
+    // Detail panel
+    const detail = document.createElement('div');
+    detail.className = 'row-detail';
+    detail.id = 'detail-' + i;
+
+    const procsHTML = row.procs.length
+      ? row.procs.map(p => `<span class="detail-tag">${p}</span>`).join('')
+      : '<span class="detail-empty">—</span>';
+    const diagsHTML = row.diags.length
+      ? row.diags.map(d => `<span class="detail-tag">${d}</span>`).join('')
+      : '<span class="detail-empty">—</span>';
+
+    detail.innerHTML = `
+      <div class="row-detail-inner">
+        <div class="detail-group">
+          <span class="detail-group-label">Procedure Groups</span>
+          <div class="detail-tags">${procsHTML}</div>
+        </div>
+        <div class="detail-group">
+          <span class="detail-group-label">Diagnosis Groups</span>
+          <div class="detail-tags">${diagsHTML}</div>
+        </div>
+        <div class="detail-actions">
+          ${row.link ? `<button class="detail-open-btn" onclick="event.stopPropagation(); location.href='${row.link}'">Open project →</button>` : ''}
+          <button class="delete-btn" onclick="event.stopPropagation(); deleteRow(${i})" title="Delete project">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="2,4 12,4"/><path d="M5 4V3a1 1 0 011-1h2a1 1 0 011 1v1"/><path d="M3 4l1 9a1 1 0 001 1h4a1 1 0 001-1l1-9"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+    list.appendChild(detail);
+  });
+
+  updateShowMoreBtn();
+}
+
+function toggleRow(i) {
+  const row = document.getElementById('row-' + i);
+  const detail = document.getElementById('detail-' + i);
+  const wasOpen = detail.classList.contains('open');
+
+  // Close all other open rows
+  document.querySelectorAll('.project-row.expanded').forEach(r => r.classList.remove('expanded'));
+  document.querySelectorAll('.row-detail.open').forEach(d => d.classList.remove('open'));
+
+  if (!wasOpen) {
+    row.classList.add('expanded');
+    detail.classList.add('open');
+  }
+}
+
+function toggleShowAll() {
+  showAll = !showAll;
+  renderList();
+  const btn = document.getElementById('showMoreBtn');
+  btn.classList.toggle('expanded', showAll);
+}
+
+function updateShowMoreBtn() {
+  const total = tableData.length;
+  const label = document.getElementById('showMoreLabel');
+  const btn = document.getElementById('showMoreBtn');
+  if (total <= INITIAL_VISIBLE) {
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = 'inline-flex';
+  label.textContent = showAll ? 'Show fewer' : `Show all ${total} projects`;
+  document.getElementById('projectCount').textContent = total;
+}
+
+/* ── Intent Chip Selection ────────────────── */
+function selectIntent(el) {
+  const wasSelected = el.classList.contains('selected');
+  document.querySelectorAll('.intent-chip').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.followup-panel').forEach(p => p.classList.remove('visible'));
+  document.getElementById('startBtnWrap').classList.remove('visible');
+  document.querySelectorAll('.followup-opt').forEach(o => o.classList.remove('selected'));
+
+  if (!wasSelected) {
+    el.classList.add('selected');
+    const intent = el.dataset.intent;
+    const panel = document.getElementById('followup-' + intent);
+    if (panel) panel.classList.add('visible');
+  }
+}
+
+function selectFollowup(el) {
+  const parent = el.closest('.followup-options');
+  parent.querySelectorAll('.followup-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('startBtnWrap').classList.add('visible');
+}
+
+/* ── Free-form Input ──────────────────────── */
+function toggleSend() {
+  const input = document.getElementById('freeformInput');
+  document.getElementById('freeformSend').disabled = !input.value.trim();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.activeElement === document.getElementById('freeformInput')) {
+    if (document.getElementById('freeformInput').value.trim()) location.href = 'prototype.html';
+  }
+});
+
+/* ── Quick View ───────────────────────────── */
+function openQuickView(index) {
+  const proj = projectData[index];
+  document.getElementById('ovTitle').textContent = proj.name;
+  document.getElementById('ovSubtitle').textContent = `${proj.status} · ${proj.date} · ${proj.owner}`;
+  document.getElementById('ovOpenBtn').onclick = () => { if (proj.link) location.href = proj.link; };
+
+  // Pathway
+  const pathwayEl = document.getElementById('ovPathway');
+  pathwayEl.innerHTML = '<div class="ov-section-label">Patient Pathway</div>';
+  if (proj.pathway) {
+    const pw = document.createElement('div');
+    pw.className = 'ov-pathway';
+    proj.pathway.forEach((tier, ti) => {
+      const tierDiv = document.createElement('div');
+      tierDiv.className = 'ov-tier';
+      tier.nodes.forEach(n => {
+        const nd = document.createElement('span');
+        nd.className = 'ov-node ' + n.type;
+        nd.textContent = n.text;
+        tierDiv.appendChild(nd);
+      });
+      pw.appendChild(tierDiv);
+      if (ti < proj.pathway.length - 1) {
+        const conn = document.createElement('div');
+        conn.className = 'ov-connector';
+        conn.textContent = '↓';
+        pw.appendChild(conn);
+      }
+    });
+    pathwayEl.appendChild(pw);
+  } else {
+    pathwayEl.innerHTML += '<div style="color:#999;font-size:13px;text-align:center;padding:40px 0;">Pathway not started</div>';
+  }
+
+  // Sidebar
+  const sidebarEl = document.getElementById('ovSidebar');
+  let sHTML = '<div class="ov-section-label">Project Summary</div>';
+  proj.summary.stats.forEach(s => {
+    sHTML += `<div class="ov-stat"><div class="ov-stat-label">${s.label}</div><div class="ov-stat-value">${s.value}</div></div>`;
+  });
+  sHTML += '<div class="ov-section-label" style="margin-top:16px">Research Progress</div>';
+  proj.summary.progress.forEach(p => {
+    sHTML += `<div class="ov-progress-item"><span class="ov-progress-dot"></span>${p}</div>`;
+  });
+  if (proj.summary.procGroups.length) {
+    sHTML += '<div class="ov-section-label" style="margin-top:16px">Procedure Groups</div>';
+    proj.summary.procGroups.forEach(g => { sHTML += `<span class="ov-chip">${g}</span>`; });
+  }
+  sidebarEl.innerHTML = sHTML;
+
+  document.getElementById('overlayBackdrop').classList.add('visible');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQuickView(e) {
+  if (e && e.target !== document.getElementById('overlayBackdrop')) return;
+  document.getElementById('overlayBackdrop').classList.remove('visible');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQuickView(); });
+
+/* ── Filter Controls ──────────────────────── */
+function toggleFilters() {
+  const bar = document.getElementById('filterBar');
+  const btn = document.getElementById('filterToggle');
+  bar.classList.toggle('visible');
+  btn.classList.toggle('active');
+}
+
+function applyFilters() {
+  const search = document.getElementById('projectSearch').value.toLowerCase().trim();
+  const proc = document.getElementById('filterProc').value.toLowerCase();
+  const status = document.getElementById('filterStatus').value;
+  const owner = document.getElementById('filterOwner').value;
+
+  const hasFilter = proc || status || owner || search;
+  document.getElementById('filterClear').classList.toggle('visible', hasFilter);
+
+  const list = document.getElementById('projectList');
+  const rows = list.querySelectorAll('.project-row');
+  const details = list.querySelectorAll('.row-detail');
+  let visibleCount = 0;
+
+  rows.forEach((row, i) => {
+    const idx = parseInt(row.id.replace('row-', ''));
+    const data = showAll ? tableData[idx] : tableData.slice(0, INITIAL_VISIBLE)[idx];
+    if (!data) return;
+
+    let show = true;
+    if (search && !data.name.toLowerCase().includes(search)) show = false;
+    if (proc && !data.procs.some(p => p.toLowerCase().includes(proc))) show = false;
+    if (status && data.status !== status) show = false;
+    if (owner && data.owner !== owner) show = false;
+
+    row.style.display = show ? '' : 'none';
+    details[i].style.display = show ? '' : 'none';
+    if (show) visibleCount++;
+  });
+
+  document.getElementById('projectCount').textContent = visibleCount;
+}
+
+function clearFilters() {
+  document.getElementById('projectSearch').value = '';
+  document.getElementById('filterProc').value = '';
+  document.getElementById('filterStatus').value = '';
+  document.getElementById('filterOwner').value = '';
+  document.getElementById('filterClear').classList.remove('visible');
+  applyFilters();
+  document.getElementById('projectCount').textContent = tableData.length;
+}
+
+/* ── Delete Row ───────────────────────────── */
+function deleteRow(i) {
+  if (!confirm('Delete this project?')) return;
+  const row = document.getElementById('row-' + i);
+  const detail = document.getElementById('detail-' + i);
+  row.classList.add('fade-out');
+  setTimeout(() => {
+    tableData.splice(i, 1);
+    renderList();
+  }, 300);
+}
+
+/* ── Sort by Date ─────────────────────────── */
+function sortByDate() {
+  sortAsc = !sortAsc;
+  document.getElementById('sortArrow').textContent = sortAsc ? '↑' : '↓';
+  tableData.sort((a, b) => sortAsc ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+  renderList();
+}
+
+/* ── Mode Toggle ──────────────────────────── */
+function switchMode(mode) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('modeName').textContent = mode === 'sell' ? 'Sell' : 'Scout';
+  document.title = 'AcuityAI: ' + (mode === 'sell' ? 'Sell' : 'Scout');
+
+  const scout = document.getElementById('scoutLanding');
+  const sell = document.getElementById('sellLanding');
+  if (mode === 'sell') {
+    scout.classList.add('hidden');
+    sell.classList.add('visible');
+  } else {
+    scout.classList.remove('hidden');
+    sell.classList.remove('visible');
+  }
+}
+
+/* ── Init ─────────────────────────────────── */
+renderCards();
+renderList();
+</script>
+</body>
+</html>
